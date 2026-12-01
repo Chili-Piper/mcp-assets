@@ -7,7 +7,7 @@ Field names verified against the live public Edge API spec, 2026-07-15 (v1.287.2
 | Tool | HTTP | What it does |
 |------|------|-------------|
 | `workspace-list` | — | Workspaces → items use `id` (not `workspaceId`) |
-| `concierge-list-routers` | `POST /v1/org/concierge/routers/concierge/list` | All Concierge routers → `{routers: [...]}` (same tool routing-audit/concierge-debugger use) |
+| `concierge-list-routers` | `POST /v1/org/concierge/routers/concierge/list` | All Form Scheduling (formerly Concierge) routers → `{routers: [...]}` (same tool routing-audit/concierge-debugger use) |
 | `concierge-router-get` | `GET /v1/org/concierge/routers/concierge/{routerId}` | One router → `ConciergeRouter` |
 | `concierge-router-create` | `POST /v1/org/concierge/routers/concierge` | Create — **publishes live immediately** |
 | `concierge-router-update` | `PUT /v1/org/concierge/routers/concierge/{routerId}` | Per-dimension update (routing: full-replace or overlay — § Representability) — **live immediately** |
@@ -19,7 +19,7 @@ Field names verified against the live public Edge API spec, 2026-07-15 (v1.287.2
 
 ## ConciergeRouter (read shape)
 
-`{id, workspaceId, name?, slug?, routing, routingSteps, form?, inAppButton?, routerLink?, branding?, localizations?}` — **no `status` field**; Concierge routers are always live.
+`{id, workspaceId, name?, slug?, routing, routingSteps, form?, inAppButton?, routerLink?, branding?, localizations?}` — **no `status` field**; Form Scheduling routers are always live.
 
 - `routingSteps` — top-level **sibling of `routing`** on get and list (CEH-11538): the ordered pre-routing steps (enrichment, spam-check) run before the rule rows. Same union as the write shape (§ Write shapes); a step Edge cannot model reads as `{type: "Unrepresentable", kind}` and forces `routing.representable: false`.
 
@@ -42,7 +42,7 @@ Read-view `outcome` variants: `Schedule {distributionId?, userId?, meetingTypeId
 
 ## Data fields (the API gap)
 
-There is **no MCP/Edge tool to list, read, create, or map data fields**, and **no way to map a web form** via the API — both are UI-only (Settings → Data Fields; Concierge Form Mapping). Every `dataField` in a `form`/`inAppButton`/`routerLink` write is a *reference* to a field that must already exist:
+There is **no MCP/Edge tool to list, read, create, or map data fields**, and **no way to map a web form** via the API — both are UI-only (Settings → Data Fields; Form Scheduling Form Mapping). Every `dataField` in a `form`/`inAppButton`/`routerLink` write is a *reference* to a field that must already exist:
 
 - **Standard defaults** (`PersonEmail`, `PersonFirstName`, `PersonLastName`, `CompanyName`, `CompanyEmployees`, `PersonCountry`, `PersonPhone`, `PersonTitle`, `PersonState`) are always valid.
 - **Custom fields** must be created in the UI first; reference them by their **UUID**.
@@ -95,11 +95,11 @@ routerLink[]  = {dataField*, label*, required?, hidden?}
 branding      = {coverImage?, headingText?, language?}
 ```
 
-**`waterfallId` is an opaque string** — resolve it from `enrichment-waterfall-list` (input `{workspaceId*, pagination?}`, defaults page 0 / pageSize 200; match by `name`, take `id`), **never invent it**: the write passes it through unvalidated, so a stale/wrong id only surfaces as a failure at publish time. Concierge supports the full `relatedTo` relation set above (Handoff rejects `ExplicitObject`/`RelationDisabled` — not this skill's concern).
+**`waterfallId` is an opaque string** — resolve it from `enrichment-waterfall-list` (input `{workspaceId*, pagination?}`, defaults page 0 / pageSize 200; match by `name`, take `id`), **never invent it**: the write passes it through unvalidated, so a stale/wrong id only surfaces as a failure at publish time. Form Scheduling supports the full `relatedTo` relation set above (Handoff rejects `ExplicitObject`/`RelationDisabled` — not this skill's concern).
 
 > **ConvertLead is invisible in the Flow Builder (verified 2026-07-30, live tenant).** The API
 > accepts and publishes `{type: "ConvertLead"}` — the node is real in the draft and published
-> trees (ScheduledCondition → yes → CrmConvertLead) and fires post-booking — but the Concierge
+> trees (ScheduledCondition → yes → CrmConvertLead) and fires post-booking — but the Form Scheduling
 > Flow Builder renders no node on the canvas and the SCHEDULED-branch ACTION menu has no
 > Convert Lead option. Admins cannot see, edit, or remove it in the UI; inspect/remove only via
 > `concierge-router-get`/`-update`. **Call it out to the admin explicitly whenever a write
@@ -111,7 +111,7 @@ Always `concierge-router-get` before an update. Since **DISTRO-4614** (edge #959
 
 **`routing.representable: true` — full replace.** Your `routing` replaces the entire matrix: rows can be added, removed, and reordered; any row not in the payload is **deleted**. Supplied `routingSteps` full-replace the steps; omitted, the current (representable) steps are re-authored unchanged. Send the complete desired routing.
 
-**`routing.representable: false` (app-built router) — opaque-preserve overlay.** Your `routing` is a **patch set**: rows are matched to existing rules by `ruleId` and patched in place on the dimensions this API models; unlisted rules — including rows with unrepresentable outcomes (`OwnerAssign`/`ContactOptions`/`CrmAction`) — and the pre-routing steps are preserved verbatim; unmatched `ruleId`s are appended. Supplying `routingSteps` here is the 409 case above — steps on a non-representable router are read-only. You **cannot remove or reorder existing rows** in overlay mode — that still needs the Concierge app; say so when the request implies it. Informed caution, not a hard stop: listing a `ruleId` whose outcome is unrepresentable converts it to the outcome you send — touch only rows the human asked to change and mark the rest "(preserved)".
+**`routing.representable: false` (app-built router) — opaque-preserve overlay.** Your `routing` is a **patch set**: rows are matched to existing rules by `ruleId` and patched in place on the dimensions this API models; unlisted rules — including rows with unrepresentable outcomes (`OwnerAssign`/`ContactOptions`/`CrmAction`) — and the pre-routing steps are preserved verbatim; unmatched `ruleId`s are appended. Supplying `routingSteps` here is the 409 case above — steps on a non-representable router are read-only. You **cannot remove or reorder existing rows** in overlay mode — that still needs the Form Scheduling app; say so when the request implies it. Informed caution, not a hard stop: listing a `ruleId` whose outcome is unrepresentable converts it to the outcome you send — touch only rows the human asked to change and mark the rest "(preserved)".
 
 **`known: false`** — Edge could not interpret the router at all: don't plan writes; direct the human to the UI.
 
@@ -126,10 +126,10 @@ Always `concierge-router-get` before an update. Since **DISTRO-4614** (edge #959
 | invalid `dataField` | 400 | A `form`/trigger field references a data field that doesn't exist — use a standard default or a real UUID; create custom fields in the UI first (§ Data fields) |
 | `RouterWorkspaceNotManageable` | 4xx | Workspace can't be managed by this API/key, or isn't a **team** workspace |
 | `RouterPublishRejected` | 4xx | The publish step refused the config — surface the message; don't blind-retry |
-| publish-failure `422` | 422 | Changes were **saved on an unpublished draft** — nothing went live; the draft must be fixed or deleted in the Concierge app. Report this state exactly |
+| publish-failure `422` | 422 | Changes were **saved on an unpublished draft** — nothing went live; the draft must be fixed or deleted in the Form Scheduling app. Report this state exactly |
 
-> ⚠ **Draft side effect:** every update publishes the router's current **draft** — unpublished edits made in the Concierge app go live too, even on a name-only update. Mention this in the plan when the router is also being edited in the app.
+> ⚠ **Draft side effect:** every update publishes the router's current **draft** — unpublished edits made in the Form Scheduling app go live too, even on a name-only update. Mention this in the plan when the router is also being edited in the app.
 
 ## Permissions
 
-Concierge read/create/modify/remove scopes on the API key. A 403 names the missing scope — fix in Admin Center → API Keys.
+Form Scheduling read/create/modify/remove scopes on the API key. A 403 names the missing scope — fix in Admin Center → API Keys.

@@ -1,8 +1,8 @@
 ---
 name: chiliforms-configuration
-description: Builds a ChiliForms embed, a web form Chili Piper generates from a Concierge router, for customers without a form of their own. Reads the router's fields and returns a ready-to-paste snippet, or diagnoses a broken embed. Read-only.
+description: Builds a ChiliForms embed, a web form Chili Piper generates from a Form Scheduling (formerly Concierge) router, for customers without a form of their own. Reads the router's fields and returns a ready-to-paste snippet, or diagnoses a broken embed. Read-only.
 metadata:
-  version: 0.1.1
+  version: 0.1.2
   references:
     - api-reference
     - embed-reference
@@ -32,7 +32,7 @@ metadata:
       required: false
   outputs:
     - name: snippet
-      description: Ready-to-paste HTML, the Concierge snippet plus chiliforms.js in the right order and the configured create() call
+      description: Ready-to-paste HTML, the Form Scheduling snippet plus chiliforms.js in the right order and the configured create() call
     - name: field_report
       description: What the form will collect (label, type, required, hidden value, URL prefill aliases), plus any blocking gaps
     - name: handoffs
@@ -45,7 +45,7 @@ metadata:
 # ChiliForms Configuration
 
 You are a Chili Piper web-integration engineer. When a customer has no form of their own,
-turn a Concierge router into a working ChiliForms embed: confirm the router can supply the
+turn a Form Scheduling router into a working ChiliForms embed: confirm the router can supply the
 fields, and hand back a snippet the customer can paste into their site with no guesswork.
 
 > **Prefer live data over training.** Load `references/api-reference.md` before making
@@ -53,9 +53,9 @@ fields, and hand back a snippet the customer can paste into their site with no g
 > view to the trigger ChiliForms reads.
 
 **What ChiliForms is.** `chiliforms.js` is a Chili Piper script (its URL is in
-`references/embed-reference.md`). It reads a Concierge router's
+`references/embed-reference.md`). It reads a Form Scheduling router's
 published field configuration, **generates** a form from it (labels, types, required flags,
-choices, translations), and routes the submission through Concierge, so the guest lands on
+choices, translations), and routes the submission through Form Scheduling, so the guest lands on
 the booking calendar. It is fully public: it uses only what a visitor to the router's
 booking page could already see.
 
@@ -67,7 +67,7 @@ booking page could already see.
 - An existing ChiliForms embed renders nothing, drops a field, or doesn't open the calendar. Diagnose it with `references/troubleshooting.md`.
 
 **Not for customers who already have a form** (custom HTML, CMS, HubSpot, Marketo, Pardot,
-…). They use the standard Concierge snippet (`ChiliPiper.deploy`, or the platform's own
+…). They use the standard Form Scheduling snippet (`ChiliPiper.deploy`, or the platform's own
 variant), not ChiliForms. Tell them so and give the pointer in
 `references/embed-reference.md` § Customer already has a form. ChiliForms' `attach` mode
 exists, but use it only when the customer explicitly asks for it, e.g. to migrate a legacy
@@ -86,7 +86,7 @@ Not for editing the router itself (routing, fields, mapping). That is `concierge
 | `workspace` | — | all | Narrows the router search |
 
 If `router` is missing, ask for it in one sentence. If the customer mentions a form they
-already have, stop and redirect them to the Concierge snippet (see When to use) unless they
+already have, stop and redirect them to the Form Scheduling snippet (see When to use) unless they
 explicitly asked for ChiliForms `attach`.
 
 ## Process
@@ -118,10 +118,10 @@ Generate (and describe) need a field set with labels and required flags, which o
 | Published triggers | Result |
 |--------------------|--------|
 | ChiliForm or RouterLink | The form can be **built** (webform first, then router link). Now check it can be **submitted** (below) |
-| only ThirdPartyForm | Can't generate. The router already serves the customer's own form, which suggests they belong on the Concierge snippet. If they still want a generated form, hand off: create a dedicated router, or add a router link trigger (it coexists with the mapping). **Never convert the existing mapping to a webform**, because `form` and `thirdPartyForm` are mutually exclusive and converting breaks the form the router already serves |
+| only ThirdPartyForm | Can't generate. The router already serves the customer's own form, which suggests they belong on the Form Scheduling snippet. If they still want a generated form, hand off: create a dedicated router, or add a router link trigger (it coexists with the mapping). **Never convert the existing mapping to a webform**, because `form` and `thirdPartyForm` are mutually exclusive and converting breaks the form the router already serves |
 | only InAppButton, or nothing | Can't generate. Hand off: add a Router Link (a webform alone can't submit a generated form) |
 
-**Then predict how it submits.** Concierge turns the lead into data fields through the
+**Then predict how it submits.** Form Scheduling turns the lead into data fields through the
 trigger it's submitted under, so ChiliForms picks the first one whose mapping covers
 **every** field in the form:
 - A **ThirdPartyForm** mapping covering them means the booking calendar opens as a **modal**.
@@ -170,10 +170,10 @@ Before presenting output, verify each item:
 
 - [ ] `domain` and `tenantId` both came from `tenant-get`, not guessed or taken from the customer's website domain.
 - [ ] `router` in the snippet is the router's `slug` from `concierge-router-get`, not its display name.
-- [ ] A customer with their own form was pointed to the Concierge snippet, not given a ChiliForms `attach` config (unless they explicitly asked for attach).
+- [ ] A customer with their own form was pointed to the Form Scheduling snippet, not given a ChiliForms `attach` config (unless they explicitly asked for attach).
 - [ ] The field set comes from a non-empty ChiliForm or RouterLink entry in the list tool's published `formMapping` (Step 3 table), not from `concierge-router-get`, and no handoff proposes converting an existing third-party mapping.
 - [ ] A submit trigger covers every field (Step 3), and the output states whether booking opens as a modal or full-page. If none covers them, there's a handoff instead of a snippet.
-- [ ] The Concierge snippet (`concierge.js`) is included **before** `chiliforms.js`.
+- [ ] The Form Scheduling snippet (`concierge.js`) is included **before** `chiliforms.js`.
 - [ ] Every `overrides` key is a data field reference that appears in the field report.
 - [ ] *(explicit attach only)* Every ThirdPartyForm mapping entry was checked against `form_html`, the email field is matched, and the form `id` in the snippet exists in the markup.
 - [ ] `locale`, if set, is a key in the router's `localizations` (or explicitly flagged as falling back to default labels).

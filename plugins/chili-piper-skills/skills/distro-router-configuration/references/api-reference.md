@@ -7,7 +7,7 @@ Field names verified against the live public Edge API spec, 2026-07-30 (v1.311.1
 | Tool | HTTP | What it does |
 |------|------|-------------|
 | `workspace-list` | — | Workspaces → items use `id` (not `workspaceId`) |
-| `distro-list-routers` | `POST /v1/org/distro/routers/list` | All Distro routers → `{routers: [{id, name, status, trigger}]}` |
+| `distro-list-routers` | `POST /v1/org/distro/routers/list` | All Lead Routing (formerly Distro) routers → `{routers: [{id, name, status, trigger}]}` |
 | `distro-router-get` | `GET /v1/org/distro/routers/{routerId}` | One router → `DistroRouterView` |
 | `distro-router-create` | `POST /v1/org/distro/routers` | Create — router starts **Inactive** |
 | `distro-router-update` | `PUT /v1/org/distro/routers/{routerId}` | **Overlay** of routing by `ruleId` (+ name/description PATCH); trigger & routingSteps replaced |
@@ -49,12 +49,12 @@ The read view is lossy for routers using app-only features (SLAs, matchers, non-
 | Error | HTTP | Meaning / skill behavior |
 |-------|:---:|--------------------------|
 | `RouterRoutingRequired` | 400 | Update sent without the `routing` object — always send it (it addresses the rows to overlay, matched by `ruleId`) |
-| ~~`RouterRoutingNotRepresentable`~~ | — | **Retired** (spec v1.311, DISTRO-4621): the opaque-preserve overlay from DISTRO-4614 (edge #959) now covers Distro too — any router can be edited; there is no not-representable rejection |
+| ~~`RouterRoutingNotRepresentable`~~ | — | **Retired** (spec v1.311, DISTRO-4621): the opaque-preserve overlay from DISTRO-4614 (edge #959) now covers Lead Routing too — any router can be edited; there is no not-representable rejection |
 | `DistroRouterConversionError` | 400 | Payload didn't convert — surface the message verbatim, fix the plan |
 | `RouterWorkspaceNotManageable` | 4xx | Workspace can't be managed by this API/key |
 | `RouterDeleteRejected` | 409 | Delete attempted while not `Inactive` — deactivate first, poll, retry |
 | `RouterCreationFailed` | 422 | Create is all-or-nothing: the partial router was rolled back — fix the cause and retry; nothing is left behind |
-| *(update failure)* | 422 | **Update is NOT rolled back** (unlike create). Publish failed → changes saved on an unpublished draft, prior config stays live. Re-activation failed → new config published but router left `Inactive`. Either way: surface the typed 422 message and direct the human to fix/activate in the Distro app |
+| *(update failure)* | 422 | **Update is NOT rolled back** (unlike create). Publish failed → changes saved on an unpublished draft, prior config stays live. Re-activation failed → new config published but router left `Inactive`. Either way: surface the typed 422 message and direct the human to fix/activate in the Lead Routing app |
 
 > The spec lists an optional `force` query param on **deactivate only** (it forces past a stale router revision; delete no longer takes one — removed from the spec by 2026-07-15). **Never use it** — the safe path is always deactivate → poll until `Inactive` → delete.
 

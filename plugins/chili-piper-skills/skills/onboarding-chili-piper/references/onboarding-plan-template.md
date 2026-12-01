@@ -33,11 +33,11 @@ Every motion the interview surfaced, not just the first. Shared assets are sized
 ### Triggers confirmed (dimension 3 - do not leave blank)
 - {motion}: fires on {form + page + platform | SFDC object + field change | rep action}
 
-### Routing data source (dimension 3b, Concierge only)
+### Routing data source (dimension 3b, Form Scheduling (formerly Concierge) only)
 - Segmenting on {field}, from {form field | live enrichment | existing CRM record}
 - Covers: {all submitters | known prospects only}. Net-new land on: {path}
 
-### Who does not get a meeting (dimension 3c, Concierge only)
+### Who does not get a meeting (dimension 3c, Form Scheduling only)
 - {group} -> {redirect URL | pool}
 - Catch-all (matched no booking rule): {redirect URL | SDR / fallback pool}
 
@@ -51,7 +51,7 @@ Any row you cannot fill is a segment that is **not** in this build. Do not creat
 ### CRM actions per Schedule path
 - [ ] Meeting logged against the record - `SalesforceCreateEvent` / `HubspotCreateEngagement`. Related to {Account | Opportunity | Case | Campaign | nothing}, delete on cancellation {yes | no}
 - [ ] Record ownership updated to the booked host? {yes | no} - asked, per motion
-- [ ] Other write-back: {AddToCampaign | field updates | upsert}. Not `ConvertLead`: conversion is a Distro node
+- [ ] Other write-back: {AddToCampaign | field updates | upsert}. Not `ConvertLead`: conversion is a Lead Routing (formerly Distro) node
 - [ ] Pre-routing steps: {SpamCheck | Enrichment waterfall | none} - these run before the routes, so list them above the segments they feed
 
 ### Use cases to build (gated to licensed products)
@@ -87,7 +87,7 @@ Search the live tool list before each step. Steps 0 to 5 run once; 6 to 8 repeat
 | {scheduling link} | .../chilical/scheduling-links/{type}/{linkId}/edit | {bookingUrl from the create call} |
 | {distribution} | .../distributions/{distributionId} | |
 | {rule} | .../rules/edit/{ruleId} | |
-| {router} | see build-patterns.md route table | {public router link, if Concierge} |
+| {router} | see build-patterns.md route table | {public router link, if Form Scheduling} |
 
 ### Standing defaults
 

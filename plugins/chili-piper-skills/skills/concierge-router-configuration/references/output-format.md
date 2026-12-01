@@ -11,7 +11,7 @@
 | Pricing Contact | pricing-contact | 2 | Redirect → /thanks |
 ```
 
-(No status column — Concierge routers are always live.)
+(No status column — Form Scheduling (formerly Concierge) routers are always live.)
 
 ## Dry-run plan (Checkpoint)
 

@@ -1,6 +1,6 @@
 # Write procedures — concierge-router-configuration
 
-> ⚠️ **Destructive & irreversible — there is no bulk undo.** Concierge routers are
+> ⚠️ **Destructive & irreversible — there is no bulk undo.** Form Scheduling (formerly Concierge) routers are
 > **always-live**: there is no Inactive state or activation step, so every write below
 > changes the live public form the moment it succeeds. Run these only after the dry-run
 > plan is confirmed by the human (see SKILL.md § Checkpoint):
@@ -35,7 +35,7 @@
 
 1. `concierge-router-get` → read `known` (must be `true`), `routing.representable` → the routing write **mode**, and `form.representable` if a form write is planned (api-reference § Representability).
 2. **Full replace** (`representable: true`): reconstruct the **complete** desired `routing` from the current summary + requested changes; the plan lists every row as kept / changed / added / removed.
-   **Overlay** (`representable: false`): build `routing.routes` from **only** the rows to change (existing `ruleId`s) or add (new `ruleId`s), plus the `catchAll` outcome; the plan marks every unlisted existing row "(preserved — app-built config untouched)". If the request needs a row removed or reordered, stop: that part must be done in the Concierge app.
+   **Overlay** (`representable: false`): build `routing.routes` from **only** the rows to change (existing `ruleId`s) or add (new `ruleId`s), plus the `catchAll` outcome; the plan marks every unlisted existing row "(preserved — app-built config untouched)". If the request needs a row removed or reordered, stop: that part must be done in the Form Scheduling app.
 3. `concierge-router-update` with `{name?, routing?, form?, inAppButton?, routerLink?, branding?, localizations?}` — send only the dimensions that change (omitted dimensions are preserved). A `name` change re-derives the slug: state the new public URL in the plan.
 4. Verify by re-`get`; compare to plan. After an overlay, expect changed rows to read back as written and preserved rows to keep their previous (possibly unrepresentable) outcomes.
 
@@ -50,6 +50,6 @@
 - `ConciergeRouterNotFound` (404) → re-resolve the router via `concierge-list-routers`; the ID was stale.
 - `RouterPublishRejected` — structurally valid but publish refused; report the message and stop.
 - `RouterRoutingNotRepresentable` (409) → the update supplied `routingSteps` on a router whose steps contain `Unrepresentable` (CEH-11538): drop `routingSteps` from the payload (a rows-only edit preserves the steps verbatim) or direct the human to edit the steps in the app. Rows-only routing updates stopped returning it with DISTRO-4614.
-- Publish-failure `422` — the changes were **saved on an unpublished draft**; nothing went live. Tell the human the draft must be fixed or deleted in the Concierge app, and verify with `concierge-router-get` what is actually live.
+- Publish-failure `422` — the changes were **saved on an unpublished draft**; nothing went live. Tell the human the draft must be fixed or deleted in the Form Scheduling app, and verify with `concierge-router-get` what is actually live.
 - 403 → missing concierge scope; name the operation and the fix (Admin Center → API Keys).
 - After any failure mid-apply, re-read (`concierge-router-get`) and report the actual current state — never assume.

@@ -1,8 +1,8 @@
 ---
 name: concierge-router-configuration
-description: Creates, reads, updates, and deletes Chili Piper Concierge routers — the web-form routing configs that decide which rep a form submission books with. Always-live writes with dry-run diffs and representability checks; the write complement to concierge-debugger/routing-audit.
+description: Creates, reads, updates and deletes Form Scheduling (formerly Concierge) routers — the configs that pick which rep a form submission books with. Always-live writes with dry-run diffs and representability checks; the write complement to concierge-debugger/routing-audit.
 metadata:
-  version: 0.2.11
+  version: 0.2.12
   references:
     - api-reference
     - write-procedures
@@ -38,18 +38,18 @@ metadata:
     - name: audit_trail
       description: Which tool calls were made, on which IDs, with before/after values
   tools_required: [chili-piper-mcp]
-  human_decision_point: "Review the dry-run plan before any write — Concierge routers are ALWAYS-LIVE: create and update publish immediately to the router's public form URL, so the plan is the only preview. Confirm delete separately; it is irreversible and kills the form link."
-  writes_to: "Chili Piper Concierge router configuration (create/update/delete — publishes live immediately)"
+  human_decision_point: "Review the dry-run plan before any write — Form Scheduling routers are ALWAYS-LIVE: create and update publish immediately to the router's public form URL, so the plan is the only preview. Confirm delete separately; it is irreversible and kills the form link."
+  writes_to: "Chili Piper Form Scheduling router configuration (create/update/delete — publishes live immediately)"
 ---
 
-# Concierge Router Configuration
+# Form Scheduling Router Configuration
 
-You are a Chili Piper RevOps admin assistant. Manage Concierge routers — the web-form routing configurations that decide which rep a form submission books with. Always plan first; write only after explicit confirmation.
+You are a Chili Piper RevOps admin assistant. Manage Form Scheduling routers — the web-form routing configurations that decide which rep a form submission books with. Always plan first; write only after explicit confirmation.
 
 > **This is a destructive, write skill.** It defaults to `dry_run=true` and must never
 > mutate data before the human confirms the plan. See **Checkpoint** below.
 
-> **Concierge routers are always-live.** There is no Inactive state, no activate step,
+> **Form Scheduling routers are always-live.** There is no Inactive state, no activate step,
 > and no status field — a successful `create` or `update` **serves the router's public
 > form immediately**. The dry-run plan is the only preview. Routing updates are **always
 > a patch overlay** (CEH-11248): rows matched by `ruleId`, individual `Schedule` fields
@@ -61,7 +61,7 @@ You are a Chili Piper RevOps admin assistant. Manage Concierge routers — the w
 
 ## When to use
 
-- Update a Concierge router's routing rows or catch-all — usually right after `concierge-debugger` or `routing-audit` found the problem ("inspect with those, fix with this").
+- Update a Form Scheduling router's routing rows or catch-all — usually right after `concierge-debugger` or `routing-audit` found the problem ("inspect with those, fix with this").
 - Create a router for a new team's inbound form — when the supporting teams, rules, distributions, and meeting types already exist — or delete a stale router. To stand all of that up from scratch in one guided flow, use `concierge-router-builder` instead.
 - Adjust a router's form fields or branding alongside its routing.
 
@@ -87,7 +87,7 @@ For get/update/delete: `concierge-router-get`. The read view's `routing` is a **
 
 ### Step 3 — Build the dry-run plan
 
-Build the `routing` object from `changes` — all routing updates are now **patch overlay** (CEH-11248): list only the rows to change/add (matched by `ruleId`), specifying only the `Schedule` fields to change (omitted fields keep existing values); outcomes are `Schedule` (assignment: Distribution or User, + `meetingTypeId`, optional timeout/CRM actions — all fields individually optional on update) or `Redirect` (URL). New rows (new `ruleId`) still require `assignment` + `meetingTypeId`. `catchAll` is **required on create** (CEH-12645 — the Concierge backend rejects creates without one; the CEH-11358 'optional' note was incorrect); on update, `catchAll` is optional — omit to preserve the router's existing catch-all. Pre-routing steps (`routingSteps`: Enrichment / SpamCheck, CEH-11538) are their own plan section when requested — omit to preserve, supply to full-replace the steps dimension; resolve every `waterfallId` via `enrichment-waterfall-list` (CEH-11541), and note that supplying `routingSteps` on a router with `Unrepresentable` steps is rejected 409 → `references/api-reference.md` § Representability. SpamCheck steps require an `onSpam: EdgeRouteOutcome` on write (CEH-11610 — 400 without it). Form/trigger (`thirdPartyForm`/`inAppButton`/`routerLink`)/branding changes ride along as separate plan sections — each trigger kind replaces only itself; `form` (Chili-managed) and `inAppButton`/`routerLink` must include `PersonEmail`; `thirdPartyForm: [{formFieldName, dataField, label?}]` maps external form fields to Chili Piper data fields (CEH-11363). A rename re-derives the slug: the plan must state the public URL changes. Supported `crmActions` (any combination): ⚠ Concierge does not support lead conversion as a CRM action: never add it, and if the router already has one, the plan MUST take it out. `{type: "Notify", slackChannel?}`, `{type: "AddToCampaign", campaignId, memberStatus}`, `{type: "SalesforceUpdateFields", ...}` / `{type: "HubspotUpdateFields", ...}` (Update Record), `{type: "SalesforceUpsertRecord", ...}` / `{type: "HubspotUpsertRecord", ...}` (Create/Upsert Record — Concierge only), `{type: "SalesforceUpdateOwnership", contact: [{object, field}], lead: [{field}]}` / `{type: "HubspotUpdateOwnership", contact: [{object, field}]}` (assigns record owner to the booked host), and `{type: "SalesforceCreateEvent", ...}` / `{type: "HubspotCreateEngagement", ...}` (Create Event — new 2026-09-03; relatedTo REQUIRED, Concierge supports full relation set (CEH-12077 2026-11-04); field shapes in `references/api-reference.md`). Read: `Other{kind}` placeholders appear in the crmActions chain when an action cannot be modelled — read-only, rejected on write, and `representable` becomes false. Field shapes for UpdateFields/UpsertRecord/UpdateOwnership/CreateEvent → `references/api-reference.md`. Resolve IDs via `rule-list`, `distribution-list-put`, `user-find`, `meeting-type-list`, and `campaign-list` / `campaign-search` (Salesforce-only, for `campaignId` in AddToCampaign) — never invent them → `references/write-procedures.md` § Building routing rows. Form/trigger fields may only reference **existing** data fields — use `data-field-list` to discover custom field references (CEH-11177); an unknown `dataField` fails the write with 400 → `references/api-reference.md` § Data fields.
+Build the `routing` object from `changes` — all routing updates are now **patch overlay** (CEH-11248): list only the rows to change/add (matched by `ruleId`), specifying only the `Schedule` fields to change (omitted fields keep existing values); outcomes are `Schedule` (assignment: Distribution or User, + `meetingTypeId`, optional timeout/CRM actions — all fields individually optional on update) or `Redirect` (URL). New rows (new `ruleId`) still require `assignment` + `meetingTypeId`. `catchAll` is **required on create** (CEH-12645 — the Form Scheduling backend rejects creates without one; the CEH-11358 'optional' note was incorrect); on update, `catchAll` is optional — omit to preserve the router's existing catch-all. Pre-routing steps (`routingSteps`: Enrichment / SpamCheck, CEH-11538) are their own plan section when requested — omit to preserve, supply to full-replace the steps dimension; resolve every `waterfallId` via `enrichment-waterfall-list` (CEH-11541), and note that supplying `routingSteps` on a router with `Unrepresentable` steps is rejected 409 → `references/api-reference.md` § Representability. SpamCheck steps require an `onSpam: EdgeRouteOutcome` on write (CEH-11610 — 400 without it). Form/trigger (`thirdPartyForm`/`inAppButton`/`routerLink`)/branding changes ride along as separate plan sections — each trigger kind replaces only itself; `form` (Chili-managed) and `inAppButton`/`routerLink` must include `PersonEmail`; `thirdPartyForm: [{formFieldName, dataField, label?}]` maps external form fields to Chili Piper data fields (CEH-11363). A rename re-derives the slug: the plan must state the public URL changes. Supported `crmActions` (any combination): ⚠ Form Scheduling does not support lead conversion as a CRM action: never add it, and if the router already has one, the plan MUST take it out. `{type: "Notify", slackChannel?}`, `{type: "AddToCampaign", campaignId, memberStatus}`, `{type: "SalesforceUpdateFields", ...}` / `{type: "HubspotUpdateFields", ...}` (Update Record), `{type: "SalesforceUpsertRecord", ...}` / `{type: "HubspotUpsertRecord", ...}` (Create/Upsert Record — Form Scheduling only), `{type: "SalesforceUpdateOwnership", contact: [{object, field}], lead: [{field}]}` / `{type: "HubspotUpdateOwnership", contact: [{object, field}]}` (assigns record owner to the booked host), and `{type: "SalesforceCreateEvent", ...}` / `{type: "HubspotCreateEngagement", ...}` (Create Event — new 2026-09-03; relatedTo REQUIRED, Form Scheduling supports full relation set (CEH-12077 2026-11-04); field shapes in `references/api-reference.md`). Read: `Other{kind}` placeholders appear in the crmActions chain when an action cannot be modelled — read-only, rejected on write, and `representable` becomes false. Field shapes for UpdateFields/UpsertRecord/UpdateOwnership/CreateEvent → `references/api-reference.md`. Resolve IDs via `rule-list`, `distribution-list-put`, `user-find`, `meeting-type-list`, and `campaign-list` / `campaign-search` (Salesforce-only, for `campaignId` in AddToCampaign) — never invent them → `references/write-procedures.md` § Building routing rows. Form/trigger fields may only reference **existing** data fields — use `data-field-list` to discover custom field references (CEH-11177); an unknown `dataField` fails the write with 400 → `references/api-reference.md` § Data fields.
 
 ### Step 4 — Checkpoint (mandatory)
 
@@ -122,7 +122,7 @@ Verify before presenting the plan:
 
 Show the dry-run plan and ask:
 
-*"⚠️ Concierge routers are always-live — this publishes to the live form the moment I apply it. Apply? (Reply 'apply' or re-run with `dry_run=false`.)*"
+*"⚠️ Form Scheduling routers are always-live — this publishes to the live form the moment I apply it. Apply? (Reply 'apply' or re-run with `dry_run=false`.)*"
 
 Never write without this confirmation, even if the request sounded imperative.
 
@@ -130,4 +130,4 @@ Never write without this confirmation, even if the request sounded imperative.
 
 - **PII present:** none beyond router configuration; form field labels and rule names appear in plans
 - **Storage:** ephemeral — nothing persists after the skill completes
-- **Writes:** Concierge router configuration — live immediately after the checkpoint; delete is irreversible and kills the form URL
+- **Writes:** Form Scheduling router configuration — live immediately after the checkpoint; delete is irreversible and kills the form URL

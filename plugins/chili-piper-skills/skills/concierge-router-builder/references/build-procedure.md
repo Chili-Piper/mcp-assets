@@ -1,7 +1,7 @@
 # Build procedure — concierge-router-builder
 
 > ⚠️ **Runs only after the Phase 2 confirmation and `dry_run=false`.** The build creates
-> many objects and publishes a **live** Concierge router. It is **not transactional** — a
+> many objects and publishes a **live** Form Scheduling (formerly Concierge) router. It is **not transactional** — a
 > failure partway leaves earlier objects behind (see § Partial-build recovery). All field
 > shapes → `api-reference.md`.
 
@@ -68,7 +68,7 @@ Capture each `distributionId`.
   Add `routerLink` / `inAppButton` if requested (each must include `PersonEmail`).
 - `crmActions` settable here is the full API-supported set: ConvertLead, Notify{slackChannel?},
   AddToCampaign{campaignId, memberStatus}, SalesforceUpdateFields / HubspotUpdateFields,
-  SalesforceUpsertRecord / HubspotUpsertRecord (Concierge only), SalesforceUpdateOwnership /
+  SalesforceUpsertRecord / HubspotUpsertRecord (Form Scheduling only), SalesforceUpdateOwnership /
   HubspotUpdateOwnership, and SalesforceCreateEvent / HubspotCreateEngagement (Create Event —
   CEH-11590) — shapes and defaults → api-reference.md § Router. **Nothing CRM-action-typed
   remains UI-only.** **If ConvertLead is written, warn the admin in the hand-off output:** it
@@ -91,5 +91,5 @@ The build is not transactional. If any step fails:
 3. Offer to (a) fix the cause and resume from the failed step reusing already-created
    objects, or (b) leave it for manual cleanup — never silently abandon a half-built router.
 4. A router-publish 422 leaves an **unpublished draft**; tell the admin it must be fixed or
-   deleted in the Concierge app (retrying `create` mints another draft).
+   deleted in the Form Scheduling app (retrying `create` mints another draft).
 5. Rule revision conflict (409) → re-fetch via `rule-list` and retry just that rule.

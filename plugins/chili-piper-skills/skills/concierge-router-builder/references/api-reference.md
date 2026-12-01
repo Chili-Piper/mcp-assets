@@ -11,7 +11,7 @@ live call before using it.
 |------|-------------|
 | `tenant-get` | Current tenant context |
 | `workspace-list` | Workspaces → items use `id` (not `workspaceId`) |
-| `concierge-list-routers` | Existing Concierge routers → `{routers: [...]}`; read their form/trigger fields to discover valid `dataField` references |
+| `concierge-list-routers` | Existing Form Scheduling (formerly Concierge) routers → `{routers: [...]}`; read their form/trigger fields to discover valid `dataField` references |
 | `user-find` | Email/name → user; bare array of `{id, name, email, …}` |
 | `team-create` | Create a team (routing target) |
 | `team-add-users` | Add members to a team |
@@ -28,7 +28,7 @@ live call before using it.
 ## Data fields (the API gap)
 
 There is **no MCP/Edge tool to list, read, create, or map data fields**, and **no way to
-map a web form** via the API — both are UI-only (Settings → Data Fields; Concierge Form
+map a web form** via the API — both are UI-only (Settings → Data Fields; Form Scheduling Form
 Mapping). The builder only *references* data fields:
 
 - **Standard defaults** (`PersonEmail`, `PersonFirstName`, `PersonLastName`, `CompanyName`,
@@ -170,7 +170,7 @@ id only surfaces as a failure at publish time (CEH-11538/CEH-11541).
 
 > **ConvertLead is invisible in the Flow Builder (verified 2026-07-30, live tenant).** The API
 > accepts and publishes `{type: "ConvertLead"}` — the node is real in the draft and published
-> trees (ScheduledCondition → yes → CrmConvertLead) and fires post-booking — but the Concierge
+> trees (ScheduledCondition → yes → CrmConvertLead) and fires post-booking — but the Form Scheduling
 > Flow Builder renders no node on the canvas and the SCHEDULED-branch ACTION menu has no
 > Convert Lead option. Admins cannot see, edit, or remove it in the UI; inspect/remove only via
 > `concierge-router-get`/`-update`. **Always tell the admin explicitly when a write includes
@@ -178,7 +178,7 @@ id only surfaces as a failure at publish time (CEH-11538/CEH-11541).
 
 Omitting all trigger kinds auto-generates a minimal email-only Chili webform. If the final
 publish step fails, the router is left as an **unpublished draft (422)** — retrying mints
-another; fix/delete the leftover in the Concierge app.
+another; fix/delete the leftover in the Form Scheduling app.
 
 ## Typed errors
 
@@ -187,7 +187,7 @@ another; fix/delete the leftover in the Concierge app.
 | invalid `dataField` | 400 | Field doesn't exist — use a standard default or a real UUID; create custom fields in the UI first |
 | missing `teamId` on ownership rule | 400 | CEH-11428: teamId is required on CreateOwnershipRuleRequest |
 | missing `ownership` on OwnershipCondition | 400 | CEH-11450: every OwnershipCondition must include `ownership: {source, object, field}`; omitting it is rejected with `OwnershipConditionMissingReference` |
-| publish-failure | 422 | Router saved as an unpublished draft — nothing live; fix/delete the draft in the Concierge app, don't blind-retry |
+| publish-failure | 422 | Router saved as an unpublished draft — nothing live; fix/delete the draft in the Form Scheduling app, don't blind-retry |
 | `RouterWorkspaceNotManageable` | 4xx | Workspace can't be managed by this key / isn't a team workspace |
 | rule revision conflict | 409 | Re-fetch the rule (`rule-list`) and retry |
 | 403 | 403 | Missing scope — name the operation; fix in Admin Center → API Keys |
