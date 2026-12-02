@@ -7,7 +7,7 @@ Maps a customer's stated priority to a Chili Piper motion, the license it needs,
 | Customer says | Motion | License | CRM gate | Builds with |
 |---|---|---|---|---|
 | "Book inbound demo requests instantly" | Inbound - Form Scheduling (formerly Concierge) | Form Scheduling | CRM for ownership/territory | `concierge-router-builder` |
-| "Talk to hot leads live, not later" | Inbound - Instant Calls from forms (formerly Concierge LIVE) | ConciergeLive | CRM | `concierge-router-configuration` |
+| "Talk to hot leads live, not later" | Inbound - Instant Calls from Forms (formerly Concierge LIVE) | ConciergeLive | CRM | `concierge-router-configuration` |
 | "Route new leads / CRM records to the right rep" | Lead Routing (CRM-triggered) | Lead Routing | Salesforce only | `distro-router-configuration` |
 | "Fewer no-shows / recover no-shows" | Orchestrator - no-show recovery | (Orchestrator) | CRM | Orchestrator journey + `no-show-analyzer` to baseline |
 | "Recover abandoned forms / cancellations" | Orchestrator | (Orchestrator) | CRM | Orchestrator journey |
@@ -28,7 +28,7 @@ Each entry: trigger, what CP does, outcome, features.
 
 ### Inbound (Form Scheduling)
 - **High-intent demo request.** Form submits; CP enriches, checks CRM ownership and territory, shows the right rep's live calendar in the form, Spam Checker filters junk. Outcome: booked meeting in seconds. Features: Form Scheduling, Spam Checker.
-- **Instant Calls from forms.** Hottest-intent form fill; CP routes to an available rep and connects by phone in seconds. Outcome: speed-to-lead in seconds. Features: Instant Calls from forms, live phone routing.
+- **Instant Calls from Forms.** Hottest-intent form fill; CP routes to an available rep and connects by phone in seconds. Outcome: speed-to-lead in seconds. Features: Instant Calls from Forms, live phone routing.
 
 ### Lead Routing (CRM-triggered, Salesforce only)
 - **New lead / record routing.** A CRM field update or new record fires; Lead Routing routes to the right rep/team by the router logic. Features: Lead Routing.
