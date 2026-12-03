@@ -2,7 +2,7 @@
 name: distro-debugger
 description: Debugs why a CRM record was routed (or not routed) through a Chili Piper distribution — accepts a log ID, Salesforce record ID, or contact/lead name, explains each rule stage, and recommends a targeted fix
 metadata:
-  version: 0.3.4
+  version: 0.3.5
   references:
     - api-reference
     - debug-procedure
@@ -45,7 +45,7 @@ metadata:
   tools_required: [chili-piper-mcp, salesforce-mcp]
   human_decision_point: "Review the diagnosis and decide: fix the distribution rule, manually reassign the record, or escalate to engineering"
   writes_to: "Nothing — read-only diagnostic"
-  api_note: "2026-07-01 (DISTRO-4581, PR #939): distro-list-routers now returns a status field per router — Active | Inactive | Activating | Deactivating | Error{message}. Routers created via MCP/API after this date start as Inactive and require explicit activation before they route records. Check router status in Step 3 and treat Inactive as a root cause for NotTriggered outcomes.; 2026-08-11 (DO-5320, PR #1056): DistributionMethod gains a new enum value AssignmentTable — records assigned via table-based lookup now appear with this method in distro-logs and distro-log-get responses; api-reference.md updated."
+  api_note: "2026-07-01 (DISTRO-4581, PR #939): distro-list-routers now returns a status field per router — Active | Inactive | Activating | Deactivating | Error{message}. Routers created via MCP/API after this date start as Inactive and require explicit activation before they route records. Check router status in Step 3 and treat Inactive as a root cause for NotTriggered outcomes.; 2026-08-11 (DO-5320, PR #1056): DistributionMethod gains a new enum value AssignmentTable — records assigned via table-based lookup now appear with this method in distro-logs and distro-log-get responses; api-reference.md updated.; 2026-12-03 (CEH-13042, edge PR #2731): DistroLogStatus gains two new distinct values — NotRoutedDueToCapping (record processed but not assigned because a rep's capping limit was reached; previously surfaced as NotRouted) and SpamBlocked (record identified as spam and blocked before assignment; previously surfaced as NotRouted). Filter and diagnose these independently of NotRouted; api-reference.md § Log status values and debug-procedure.md § Diagnose by status updated."
 ---
 
 # Distribution Debugger
