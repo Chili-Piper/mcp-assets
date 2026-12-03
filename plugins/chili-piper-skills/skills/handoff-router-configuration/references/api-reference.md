@@ -12,7 +12,7 @@ Field names verified against the live public Edge API spec, 2026-07-15 (v1.287.2
 | `handoff-router-create` | `POST /v1/org/handoff/routers/handoff` | Create — **publishes live immediately** |
 | `handoff-router-update` | `PUT /v1/org/handoff/routers/handoff/{routerId}` | Full-replace (representable router) or overlay patch (app-built router) — **live immediately** |
 | `handoff-router-delete` | `DELETE /v1/org/handoff/routers/handoff/{routerId}` | Delete — irreversible |
-| `rule-list` | — | Rules for rows: filter `{ruleBuilderVersion: ["ExplicitV1"], workspaceId}` — no `routerId` |
+| `rule-list` | — | Rules for rows: filter `{workspaceId}` — no `routerId` |
 | `distribution-list-put` | — | Distributions → `{results: [...], total, page, pageSize}` — iterate `results` (CEH-11548); name = `published.name`, ID = `id` |
 | `meeting-type-list` | — | Resolve meeting type names → IDs for Schedule outcomes |
 | `user-find` | — | Resolve user names/emails → IDs for User assignments |

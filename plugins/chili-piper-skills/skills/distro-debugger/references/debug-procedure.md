@@ -36,7 +36,8 @@ body:
 
 ## Search by record name
 
-First resolve the name to a Salesforce ID:
+The Chili Piper MCP has no SOQL tool. Ask the human for the Salesforce Lead/Contact ID.
+If your client also has a Salesforce tool (for example `salesforce-query`), you can resolve the name to an ID with it:
 
 ```
 tool: salesforce-query

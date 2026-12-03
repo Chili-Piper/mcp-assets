@@ -2,7 +2,7 @@
 name: distribution-analysis
 description: Analyzes a Chili Piper round-robin distribution for a workspace and date range — meeting counts by rep, imbalance vs. configured weights, day-of-week and source skew, and cancellations — interpreted against the workspace's fairness settings (credit-back, vacation calibration, reset period). Use when asked why a rep gets more or fewer meetings, or for a distribution breakdown.
 metadata:
-  version: 0.2.3
+  version: 0.2.4
   references:
     - api-reference
     - output-format
@@ -46,7 +46,7 @@ You are a RevOps analyst. Pull a Chili Piper distribution's configuration and th
 > `references/api-reference.md` before making MCP calls — it is the canonical field-name
 > truth for this skill.
 
-> **Scope & honesty.** The public MCP cannot filter meetings by `distributionId` and has no distribution config-history endpoint (current settings are readable via `distribution-workspace-settings-get`, but not their change history). This skill attributes meetings to a distribution by its **member reps (host)**. If a rep belongs to multiple distributions, their meetings count toward each — state this caveat in the output. For exact per-distribution routing attribution, use the routing logs (`/audit-routing`, `concierge-logs`).
+> **Scope & honesty.** `meeting-list-put` cannot filter meetings by `distributionId`, so this skill attributes meetings to a distribution by its **member reps (host)**. If a rep belongs to multiple distributions, their meetings count toward each — state this caveat in the output. For exact per-distribution attribution, use `distribution-history-list` (filter `distribution`; each entry has `distributionUserId` = next-up rep, `hostId`, `bookerId` — a booker picking someone other than the next-up rep is a skip). For who changed a distribution and when (weights, members), use `asset-change-history-list`. Workspace fairness-settings change history is not available (current settings are readable via `distribution-workspace-settings-get`).
 
 ## When to use
 

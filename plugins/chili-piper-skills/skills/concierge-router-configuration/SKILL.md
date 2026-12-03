@@ -2,7 +2,7 @@
 name: concierge-router-configuration
 description: Creates, reads, updates, and deletes Chili Piper Concierge routers — the web-form routing configs that decide which rep a form submission books with. Always-live writes with dry-run diffs and representability checks; the write complement to concierge-debugger/routing-audit.
 metadata:
-  version: 0.2.11
+  version: 0.2.12
   references:
     - api-reference
     - write-procedures

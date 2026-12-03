@@ -82,7 +82,8 @@ top of each distribution's per-user weights:
   expected behavior.
 - `resetPeriodicity` — **defines the "current distribution period"** that
   `distribution-list-put`'s `statistics` cover. Discriminated by `type`:
-  `{type: "Monthly", timeZone}` · `{type: "Quarterly", firstMonth (1-3), timeZone}`
+  `{type: "Daily", timeZone}` · `{type: "Weekly", dayOfWeek (1-7, 1 = Monday), timeZone}`
+  · `{type: "Monthly", timeZone}` · `{type: "Quarterly", firstMonth (1-3), timeZone}`
   · `{type: "Yearly", monthOfYear (1-12), timeZone}` · `{type: "Never"}`
   (= all-time totals). Always state this period next to the statistics.
 - `orderIfEqualState` — tie-break when reps are level: `Random` | `AsConfigured`
