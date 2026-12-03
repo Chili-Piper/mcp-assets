@@ -15,7 +15,7 @@
 
 1. Parse `changes` into rows: each row = a rule (condition) → an outcome.
 2. Resolve every ID from live calls — never invent:
-   - rule names → `rule-list` (`filter: {ruleBuilderVersion: ["ExplicitV1"], workspaceId}`) → `ruleId`
+   - rule names → `rule-list` (`filter: {workspaceId}`) → `ruleId`
    - distribution names → `distribution-list-put` (`{results: [...], total, page, pageSize}` — iterate `results`, CEH-11548; `published.name` / `id`)
    - rep names/emails → `user-find` → `userId`
    - meeting type names → `meeting-type-list` → `meetingTypeId`

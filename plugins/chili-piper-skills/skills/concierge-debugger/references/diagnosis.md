@@ -18,7 +18,6 @@ Branch on the log entry's outcome. Pick the first matching case and produce its 
 tool: rule-list
 args:
   filter:
-    ruleBuilderVersion: ["ExplicitV1"]
     workspaceId: <router's workspaceId>
   pagination:
     page: 0

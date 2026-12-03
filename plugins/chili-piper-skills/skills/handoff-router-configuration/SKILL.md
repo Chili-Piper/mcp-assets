@@ -2,7 +2,7 @@
 name: handoff-router-configuration
 description: Creates, reads, updates, and deletes Chili Piper Handoff routers — the rep-to-rep handoff routing configurations that decide who receives a handoff and which meeting type gets booked. Always-live writes with dry-run diffs, representability checks, and delete confirmation.
 metadata:
-  version: 0.1.13
+  version: 0.1.14
   references:
     - api-reference
     - write-procedures

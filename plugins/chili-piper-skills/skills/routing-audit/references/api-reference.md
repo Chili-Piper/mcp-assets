@@ -14,7 +14,7 @@ Piper MCP tools this skill uses.
 |------|----------------|
 | `workspace-list` | All workspaces → items `{id, name, nrOfUsers}`. The identifier is **`id`** (NOT `workspaceId`); use `id` as the `workspaceId` argument to other tools. |
 | `concierge-list-routers` | Routers in a workspace → `{routers: [{router: {id, name, slug, routing: {rules: [...], catchAll: {outcome: ...}}}, workspaceId}]}`. routerId is `routers[N].router.id`; rules and catch-all on `routers[N].router.routing`. Each rule row and the catch-all carry `outcome`: `{type: "Schedule", assignment: {type: "Distribution", distributionId} \| {type: "User", userId}, meetingTypeId, timeout?: {minutes, onTimeout: "Landing"\|{url}}, crmActions?: [...]}`, `{type: "Redirect", url}`, or a read-only variant — `OwnerAssign`, `ContactOptions {meeting?, callSuccess?, callMissed?}`, `CrmAction`, `Other {kind}` (see § Routing outcomes). |
-| `rule-list` | Active routing rules, **workspace-scoped** (no routerId). Input `{filter: {ruleBuilderVersion: ["ExplicitV1"] (required), workspaceId?, name?, type?}, pagination}`. Returns `{results: [{id, name, type, conditions, workspaceId, metadata: {revision}}], total}`. `type` is `OwnershipRule` or `NonOwnershipRule`. |
+| `rule-list` | Active routing rules, **workspace-scoped** (no routerId). Input `{filter: {workspaceId, name?, type?}, pagination}`. Returns `{results: [{id, name, type, conditions, workspaceId, metadata: {revision}}], total}`. `type` is `OwnershipRule` or `NonOwnershipRule`. |
 | `concierge-logs` | Routing decisions → `status`, `matchedPath` (object), `guestEmail`, `triggeredAt`, `assignments`, `meetingId`. `matchedPath.route.type` is `RuleRoute` or `CatchAllRoute`. 30-day max window; requires `workspaceId` + `routerId`. |
 | `distribution-list-put` | Distributions — `{results: [{id, published: {distributionId, name, weights: [{userId, weight}], assignmentTypeConfig: {type, handling: {type}}, capping, teamRef: {id}}, state: {userStates: [{userId, type: "Active"\|"Capped"\|"Disabled"\|"Removed"\|"NoLicense", statistics: {assigned, cancelled, noShow, reassignedToThis, reassignedFromThis}}]}}, ...], total, page, pageSize}`. Iterate `results` to reach individual records. Input takes `workspaceIds` (array) + optional `name`, `assignmentType` filters. (CEH-11548, 2026-09-01) |
 
@@ -30,8 +30,8 @@ Piper MCP tools this skill uses.
   (`routers[N].router.routing.rules[]` and `routers[N].router.routing.catchAll`) — NOT
   from `rule-list`. `rule-list` is workspace-scoped (it takes no routerId) and is only
   for richer rule detail (conditions, type, revision).
-- **`rule-list` requires `filter.ruleBuilderVersion: ["ExplicitV1"]`** — omitting it
-  returns nothing useful.
+- **`rule-list` has no `ruleBuilderVersion` filter** — filter by `filter.workspaceId`.
+  Clients that validate inputs reject unknown filter keys. (CEH-12144)
 - **`distribution-list-put` returns `{results: [...], total, page, pageSize}`** — iterate
   `results` to reach individual distribution records; takes `workspaceIds` (an array). (CEH-11548)
 
@@ -58,11 +58,14 @@ Routers built in the app can additionally carry read-only variants this API cann
 (report them, don't flag them as errors):
 
 - `{type: "OwnerAssign"}` — assign to the CRM record/contact owner.
-- `{type: "ContactOptions", meeting?, callSuccess?, callMissed?}` — a call-flow node;
-  since CEH-11599 (2026-09-04) each branch is an ordered CRM-action chain (same union
-  incl. `Other`): `meeting` = the direct book-a-meeting branch, `callSuccess` /
-  `callMissed` = the call branches. `null` = branch absent, `[]` = present with no
-  actions. Audit the chains; the variant itself stays unwritable.
+- `{type: "ContactOptions", liveCall?, bookMeeting?, meeting?, callSuccess?, callMissed?}`
+  — a Concierge Live call flow (options page: talk now or pick a time). Since CEH-11599
+  each of `meeting` / `callSuccess` / `callMissed` is an ordered CRM-action chain (same
+  union incl. `Other`). `null` = branch absent, `[]` = present with no actions.
+- `{type: "CallRep", liveCall?}` — a Concierge Live call flow with a live call only.
+- Since CEH-12809, call flows whose `liveCall` is set are writable. A call flow whose
+  `liveCall` / `bookMeeting` is null uses settings the API cannot express — report it,
+  and do not plan writes against it.
 - `{type: "CrmAction"}` — a CRM action used as the row outcome.
 - `{type: "Other", kind}` — any other backend node, named by `kind`.
 
@@ -85,7 +88,6 @@ Call shape:
 tool: rule-list
 args:
   filter:
-    ruleBuilderVersion: ["ExplicitV1"]   # required
     workspaceId: <workspace.id>
   pagination:
     page: 0

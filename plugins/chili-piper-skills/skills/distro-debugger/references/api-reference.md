@@ -18,7 +18,7 @@ tools used by this skill.
 | `distro-list-routers` | Routers in a workspace → `id`, `workspaceId`, `name`, `status` per router. Use to resolve router names and check activation state before diagnosing. |
 | `distribution-list-put` | Distributions in a workspace → `distributionId`, `name`, `assignees`, `capping` |
 | `workspace-list` | All workspaces → `workspaceId`, `name` |
-| `salesforce-query` | SOQL query to resolve a record name to a Salesforce ID |
+| `salesforce-query` | Not a Chili Piper MCP tool. Optional: use it only if your client has a Salesforce tool, to resolve a record name to a Salesforce ID |
 
 ### Call shapes
 
