@@ -1,4 +1,4 @@
-# Concierge
+# Form Scheduling (formerly Concierge)
 
 Inbound form routing. Read `shared-assets.md` first: teams, rules, distributions, meeting types and the data-source rule are there.
 
@@ -6,7 +6,7 @@ Inbound form routing. Read `shared-assets.md` first: teams, rules, distributions
 
 **Gate before `concierge-router-create`:** is the mapping table filled (field names, submitted values, CRM targets)? Do you have a URL for **every** Redirect, including the catch-all, from the customer rather than a placeholder? Is the catch-all outcome one they chose? Does every Schedule path carry the `crmActions` the plan agreed, including record creation for net-new and the ownership update if they asked for it? The create publishes live, so there is no draft to fix afterwards.
 
-`concierge-router-create` publishes live in one step. **Concierge and Handoff routers cannot be created inactive**, so a successful create is live immediately. A create that fails to publish leaves nothing behind: the router is deleted again and a 422 names the reason, so fix it and retry. Distro is the exception: `distro-router-activate` / `-deactivate` let a Distro router be built inactive and reviewed before it fires on live records.
+`concierge-router-create` publishes live in one step. **Form Scheduling and Handoff routers cannot be created inactive**, so a successful create is live immediately. A create that fails to publish leaves nothing behind: the router is deleted again and a 422 names the reason, so fix it and retry. Lead Routing (formerly Distro) is the exception: `distro-router-activate` / `-deactivate` let a Lead Routing router be built inactive and reviewed before it fires on live records.
 
 In the app a router is a flow of nodes; the MCP exposes it flattened, as an ordered `routing` matrix plus trigger config. For exact field shapes on `routing`, `assignment`, `timeout`, `crmActions` and the four trigger kinds (`form`, `thirdPartyForm`, `inAppButton`, `routerLink`), read the live schema with `describe-tools` on `concierge-router-create` rather than working from memory. Describe it on its own with `includeOutputSchema: false`; even input-only it is large (`build-patterns.md` § Reading the account). The gotchas the schema will not warn you about:
 
@@ -30,7 +30,7 @@ The customer's form platform being HubSpot or Marketo says nothing about their C
 - **`{type: "SpamCheck", writeSpamScoreToDataField, onSpam?}`.** `onSpam` is a full outcome, so the spam path can redirect or schedule. Scoring settings are still shared with Chat and still live in the workspace at `/workspaces/<wsId>/chili-agents/spam-checker`. Read Disqualification below before telling anyone the defaults will do.
 - **`{type: "Enrichment", waterfalls: [{dataField, waterfallId}], timeoutSeconds?}`.** `waterfalls` must be non-empty. This is what makes a segment work on data the form does not carry, because it runs before the decision rather than after it. Get ids from `enrichment-waterfall-list` (it needs a `workspaceId`, and each result carries `tiedToDataField`, which tells you which data field that waterfall populates and therefore what to pair it with). **Configuring the providers behind a waterfall is Admin Center**, so on an org with none this is a prerequisite to name, not a step you can finish.
 
-Two things not to lose. A waterfall set in the Concierge app against a third-party form or a router-link field is **preserved when you update the router**, so an in-app one is safe from your later `concierge-router-update` calls. And **Distro's `routingSteps` use different shapes for the same two ideas** (`Enrichment` takes `fieldMappings` with a `variableId`, `SpamCheck` takes `salesforceWrite`), so a step copied from one product into the other is a 400.
+Two things not to lose. A waterfall set in the Form Scheduling app against a third-party form or a router-link field is **preserved when you update the router**, so an in-app one is safe from your later `concierge-router-update` calls. And **Distro's `routingSteps` use different shapes for the same two ideas** (`Enrichment` takes `fieldMappings` with a `variableId`, `SpamCheck` takes `salesforceWrite`), so a step copied from one product into the other is a 400.
 
 ## Disqualification
 
@@ -86,17 +86,17 @@ Worth raising in the same breath, since it is one conversation:
 
 **Use only the family matching the connected CRM.** The schema exposes both and will not stop you picking wrong (`build-patterns.md` § One CRM).
 
-**Do not build `ConvertLead`.** Lead conversion is a Distro capability: Concierge does not execute it, and the API rejects adding it with a 400. A customer who asks about converting leads on booking wants Distro lead conversion instead (`distro.md`). If a router you inherit already has one, it can be read and removed through `concierge-router-get` / `-update`.
+**Do not build `ConvertLead`.** Lead conversion is a Lead Routing capability: Form Scheduling does not execute it, and the API rejects adding it with a 400. A customer who asks about converting leads on booking wants Lead Routing lead conversion instead (`distro.md`). If a router you inherit already has one, it can be read and removed through `concierge-router-get` / `-update`.
 
 ## Data timing
 
-The one thing to establish before building a segment: ask which population it must cover, then make sure net-new has somewhere to land rather than silently hitting catch-all. This is a Concierge question specifically; Distro starts from a record that already exists, and Handoff's version of it (a rep booking someone the CRM has never seen) is settled at the Handoff router's catch-all. What each population can actually be routed on → `routing-data.md`.
+The one thing to establish before building a segment: ask which population it must cover, then make sure net-new has somewhere to land rather than silently hitting catch-all. This is a Form Scheduling question specifically; Lead Routing starts from a record that already exists, and Handoff's version of it (a rep booking someone the CRM has never seen) is settled at the Handoff router's catch-all. What each population can actually be routed on → `routing-data.md`.
 
 ## Deployment snippet
 
 Assemble it rather than sending them to the router's Embed tab. `tenant-get` gives `tenantData.subdomain`; `concierge-list-routers` (or the create response) gives the slug. **The first value is always the subdomain, not the company domain.**
 
-**The script and the function both differ by platform, so do not adapt one snippet to fit another.** Search the help center for the customer's platform and follow that article: HubSpot, Marketo, Pardot (form handler and iframe are separate articles), Typeform, Gravity Forms, Webflow, Contact Form 7, Instapage, plain HTML. Start from 32588330506643 (Concierge Snippet and JS API) and 16883161528339 (callback methods).
+**The script and the function both differ by platform, so do not adapt one snippet to fit another.** Search the help center for the customer's platform and follow that article: HubSpot, Marketo, Pardot (form handler and iframe are separate articles), Typeform, Gravity Forms, Webflow, Contact Form 7, Instapage, plain HTML. Start from 32588330506643 (Form Scheduling Snippet and JS API) and 16883161528339 (callback methods).
 
 Generic, where the router runs on page load:
 
@@ -144,7 +144,7 @@ Two things decide whether that test is worth anything:
 - **An interval is necessary and not sufficient, because a Flexible pool fails loudly only when it fails completely.** If **every** host lacks a calendar you get a hard error naming the userIds. If **some** do, they are silently dropped from availability and the call returns `schedulingAllowed: true`, a full slot list, and an empty `failures` object. The router reports healthy while routing to a subset, and a weighted pool can be routing to nobody. So read the returned attendees against the pool roster and check the count, rather than trusting a green result: a pool of six answering with three bookable hosts is a finding, not a pass.
 - **Only supply values the form genuinely sends.** You are filling in the `form` map yourself, so a rule that reads a field the customer's form does not populate will match perfectly in your test and never fire in production. If the mapping gate left a field unconfirmed, that segment is untested no matter what the call returns, and saying so is the honest report.
 
-Then check Concierge logs and the CRM (including Booking Status for no-book leads).
+Then check Form Scheduling logs and the CRM (including Booking Status for no-book leads).
 
 **If `describe-tools` on `concierge-router-create` is too large for your client.** Where the client saves the payload to a file, read only the tool's `description` and `inputSchema.properties` from it. Where it does not, build from the `routing`, outcome and trigger shapes documented above, and expect to correct a field name on the first 400. A failed create leaves nothing behind, so a corrected retry is safe.
 

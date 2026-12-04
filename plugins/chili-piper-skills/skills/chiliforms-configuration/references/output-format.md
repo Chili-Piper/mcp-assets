@@ -65,7 +65,7 @@ applies it:
 > Router Link → `/configure-concierge-router <workspace> update <router>`.
 
 > ⛔ **This form couldn't be submitted.** The router has a Chili webform, but no Router Link or
-> third-party mapping that Concierge can route it through. Add a Router Link with the same fields
+> third-party mapping that Form Scheduling (formerly Concierge) can route it through. Add a Router Link with the same fields
 > (`PersonEmail`, `PersonFirstName`, …) → `/configure-concierge-router`. If the router
 > already serves a form through a third-party mapping, use a dedicated router instead,
 > because converting it would break that form.
@@ -96,7 +96,7 @@ changing anything."*
 ## Customer already has a form
 
 No ChiliForms snippet. Lead with one line: *"Since you already have a form, you want the
-standard Concierge snippet rather than ChiliForms."* Then give the generic
+standard Form Scheduling snippet rather than ChiliForms."* Then give the generic
 `ChiliPiper.deploy` shape with their subdomain and router slug filled in, the platform
 caveat, and the Help Center pointer (`embed-reference.md` § Customer already has a form).
 Close by offering the router's `thirdPartyForm` mapping via `/configure-concierge-router`.

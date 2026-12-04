@@ -51,7 +51,7 @@ with a `ChiliForms:` prefix and passed to `onError`.
 | `enhance` | boolean | `false` | Attach: apply router required flags, placeholders and email/tel/number input types to existing controls |
 | `recaptcha` | string | — | Public reCAPTCHA **v2** site value, from the customer. The page must load `https://www.google.com/recaptcha/api.js` itself |
 | `post` | string (URL) | — | Also POST the lead there as `multipart/form-data`, fire-and-forget |
-| `options` | object | — | Merged into the `ChiliPiper.submit` call: `lead` (extra/pinned values, which win over form values), `trigger` (pins the submit trigger, see Generate mode behaviour), and any other Concierge options (e.g. `onSuccess`) |
+| `options` | object | — | Merged into the `ChiliPiper.submit` call: `lead` (extra/pinned values, which win over form values), `trigger` (pins the submit trigger, see Generate mode behaviour), and any other Form Scheduling (formerly Concierge) options (e.g. `onSuccess`) |
 | `debug` | boolean | `false` | Log every API call and the resolved schema |
 | `onReady(schema, form)` / `onSubmit()` / `onSubmitted(lead)` / `onError(err)` | functions | — | Lifecycle callbacks |
 
@@ -106,7 +106,7 @@ legacy scripts used, so existing CSS keeps working.
 ## Customer already has a form
 
 ChiliForms is for customers **without** a form. A customer with their own form (custom
-HTML, CMS, form builder, HubSpot, Marketo, Pardot, …) uses the **standard Concierge
+HTML, CMS, form builder, HubSpot, Marketo, Pardot, …) uses the **standard Form Scheduling
 snippet**. Tell them so, and don't produce a ChiliForms config. Generic shape:
 
 ```html
@@ -118,7 +118,7 @@ snippet**. Tell them so, and don't produce a ChiliForms config. Generic shape:
 
 - The first argument is always the **subdomain** (`tenant-get` → `tenantData.subdomain`), never the company domain.
 - `formType` depends on the platform (`Marketo`, `PardotFormHandler`, `GravityForms`, `Typeform`, `Instapage`, …). Plain HTML forms are detected without a platform type.
-- **The script and function differ by platform.** HubSpot, for example, uses `marketing.js` plus `ChiliPiper.submit` in a form-callback listener. Don't adapt one snippet to another. Follow the Help Center article for the platform, starting from *Concierge Snippet and JS API* (32588330506643).
+- **The script and function differ by platform.** HubSpot, for example, uses `marketing.js` plus `ChiliPiper.submit` in a form-callback listener. Don't adapt one snippet to another. Follow the Help Center article for the platform, starting from *Form Scheduling Snippet and JS API* (32588330506643).
 - The router needs a `thirdPartyForm` mapping of the form's field names. That is a router change for `concierge-router-configuration`.
 
 ## Attach mode (explicit request only)
@@ -128,7 +128,7 @@ migrate a legacy `chiliforms-fire.js` integration. Otherwise use § Customer alr
 
 
 - A `<form id="...">` in the page, and a submit button (`button[type=submit]` or `input[type=submit]`). ChiliForms intercepts `submit` and calls `preventDefault()`, so the form's own `action` doesn't run.
-- Each control's `name` must equal a ThirdPartyForm trigger `mapping[].name` (`concierge-list-routers` → `formMapping`) to be routed on. Controls with no mapping entry are still submitted, but Concierge can't route on them.
+- Each control's `name` must equal a ThirdPartyForm trigger `mapping[].name` (`concierge-list-routers` → `formMapping`) to be routed on. Controls with no mapping entry are still submitted, but Form Scheduling can't route on them.
 - The email mapping must be present **and** matched by a control.
 - **Reserved names:** a control whose `name` is also an HTML form property (e.g. `id`, `name`, `action`, `method`, `target`, `elements`, `submit`, `reset`, `length`, `title`, `hidden`, `lang`, `dir`) shadows that property and can break submission. Rename the control. `overrides.exclude` doesn't fix this.
 - If the router config can't load, the form still submits with native browser validation. It degrades to the legacy behaviour and doesn't break the page.

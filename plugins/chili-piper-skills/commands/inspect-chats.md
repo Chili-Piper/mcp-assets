@@ -1,12 +1,12 @@
 ---
-description: Inspects Chat AI conversation logs for a workspace — routing-outcome breakdowns (Routed/NotRouted/Abandoned), transcripts, and abandonment analysis.
+description: Inspects Site Concierge (formerly Chat AI) conversation logs for a workspace — routing-outcome breakdowns (Routed/NotRouted/Abandoned), transcripts, and abandonment analysis.
 argument-hint: "<workspace> [playbook-id] [date-range] [guest@email.com]"
 allowed-tools: [Read]
 ---
 
 # /inspect-chats
 
-Analyze Chat AI conversation outcomes and transcripts using the `chat-conversation-inspector` skill.
+Analyze Site Concierge conversation outcomes and transcripts using the `chat-conversation-inspector` skill.
 
 ## Steps
 
