@@ -2,7 +2,7 @@
 name: distro-router-configuration
 description: Creates, updates, activates/deactivates, and deletes Chili Piper Lead Routing (formerly Distro) routers — full lifecycle with dry-run diffs, async status polling, overlay-aware updates, and delete gates. Use when a RevOps admin manages which distribution CRM records route to.
 metadata:
-  version: 0.2.4
+  version: 0.2.5
   references:
     - api-reference
     - lifecycle-procedures

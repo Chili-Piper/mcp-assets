@@ -17,7 +17,7 @@ live call before using it.
 | `team-add-users` | Add members to a team |
 | `meeting-type-create` | Create a team meeting type (**not atomic** — see below) |
 | `rule-create` | Create an ownership or segment rule (live immediately, revision 1) |
-| `rule-list` | Existing rules — copy conditions/`workspaceId`; filter `{ruleBuilderVersion: ["ExplicitV1"], workspaceId}` |
+| `rule-list` | Existing rules — copy conditions/`workspaceId`; filter `{workspaceId}` |
 | `distribution-create` | Create + publish a distribution (assignment pool) |
 | `distribution-list-put` | Existing distributions → `{results: [...], total, page, pageSize}` — iterate `results` (CEH-11548); name = `published.name`, ID = `id` |
 | `meeting-type-list` | Existing meeting types (verify names) |

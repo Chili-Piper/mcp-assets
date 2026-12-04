@@ -18,7 +18,7 @@ tools used by this skill.
 | `distro-list-routers` | Routers in a workspace → `id`, `workspaceId`, `name`, `status` per router. Use to resolve router names and check activation state before diagnosing. |
 | `distribution-list-put` | Distributions in a workspace → `distributionId`, `name`, `assignees`, `capping` |
 | `workspace-list` | All workspaces → `workspaceId`, `name` |
-| `salesforce-query` | SOQL query to resolve a record name to a Salesforce ID |
+| `salesforce-query` | Not a Chili Piper MCP tool. Optional: use it only if your client has a Salesforce tool, to resolve a record name to a Salesforce ID |
 
 ### Call shapes
 
@@ -66,6 +66,8 @@ outcomes.
 | `NotTriggered` | The router flow did not fire for this record |
 | `NotMatchedEntryRule` | Record entered the router but matched no entry rule — dropped or hit catch-all |
 | `NotRouted` | Record was processed but no assignment was made |
+| `NotRoutedDueToCapping` | Record was processed but not assigned because a rep's capping limit was reached (CEH-13042, 2026-12-03; previously surfaced as `NotRouted`) |
+| `SpamBlocked` | Record was identified as spam and blocked before assignment (CEH-13042, 2026-12-03; previously surfaced as `NotRouted`) |
 | `DelayInProgress` | Record is paused at a delay step — not yet complete |
 | `WorkingHours` | Record is held pending working hours — not yet complete |
 | `SlaInProgress` | Record is within an active SLA window — not yet complete |

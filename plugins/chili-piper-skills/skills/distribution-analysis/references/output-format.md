@@ -6,7 +6,7 @@ Lead with config + rep breakdown so the "who's getting more/fewer meetings" answ
 ## Distribution Analysis — <Distribution Name>
 **Workspace:** <workspace name>  ·  **Period:** <start> – <end>
 **Handling:** <Strict|Flexible>  ·  **Active members:** <N>
-**Fairness settings:** credit-back cancel <✅|❌> / no-show <✅|❌>  ·  vacation calibration <✅|❌>  ·  stats reset <Monthly|Quarterly (from <month>)|Yearly (<month>)|Never — all-time> · tie-break <Random|AsConfigured>
+**Fairness settings:** credit-back cancel <✅|❌> / no-show <✅|❌>  ·  vacation calibration <✅|❌>  ·  stats reset <Daily|Weekly (<day>)|Monthly|Quarterly (from <month>)|Yearly (<month>)|Never — all-time> · tie-break <Random|AsConfigured>
 
 > Note: meetings are attributed by host rep. <Rep X> also belongs to other
 > distributions, so their counts here include meetings routed elsewhere.

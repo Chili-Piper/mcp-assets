@@ -1,7 +1,7 @@
 ---
 name: Distro Router Configuration
 description: Creates, updates, activates/deactivates, and deletes Chili Piper Lead Routing (formerly Distro) routers — full lifecycle with dry-run diffs, async status polling, overlay-aware updates, and delete gates. Use when a RevOps admin manages which distribution CRM records route to.
-version: 0.2.4
+version: 0.2.5
 platform: chatgpt-custom-gpt
 conversation_starters:
   - "List all Lead Routing routers in the Inbound workspace and their statuses"
@@ -56,7 +56,7 @@ Active —deactivate→ Deactivating (async, poll!) → Inactive —delete→ go
 | `distroRouterUpdate` | `{name?, description?, routing}` — routing always required, applied as an **overlay** by `ruleId` (trigger & routingSteps replaced); `name`/`description` are PATCH semantics (omitting preserves existing value, CEH-11002) |
 | `distroRouterActivate` / `distroRouterDeactivate` | Idempotent; async — poll |
 | `distroRouterDelete` | Only from Inactive; irreversible |
-| `ruleList` | Rules: filter `{ruleBuilderVersion: ["ExplicitV1"], workspaceId}` — no `routerId` |
+| `ruleList` | Rules: filter `{workspaceId}` — no `routerId` |
 | `distributionListPut` | `{results: [...], total, page, pageSize}` — iterate `results` (CEH-11548); name = `published.name`, ID = `id` |
 
 **`status` is an object**: `{type: Active|Inactive|Activating|Deactivating|Error}`; `Error` carries a `message` — surface it.

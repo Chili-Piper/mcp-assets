@@ -36,7 +36,8 @@ body:
 
 ## Search by record name
 
-First resolve the name to a Salesforce ID:
+The Chili Piper MCP has no SOQL tool. Ask the human for the Salesforce Lead/Contact ID.
+If your client also has a Salesforce tool (for example `salesforce-query`), you can resolve the name to an ID with it:
 
 ```
 tool: salesforce-query
@@ -151,6 +152,14 @@ For each stage in `stages[]`, in order:
 > The record entered the router and matched an entry rule, but no assignment was made.
 > Check `distributionMethod`: `NoUserAvailable` means all reps were at capacity; `NoDistribution` means the matched rule has no distribution configured.
 > Fix: add a distribution to the rule, or adjust rep capping/availability.
+
+**`NotRoutedDueToCapping`:**
+> The record was processed and reached a distribution, but every eligible rep had already hit their capping limit.
+> Check the capping settings on the distribution (via `distribution-list-put` → `published.capping`) and the current-period statistics (`state.userStates[].statistics`). Fix: raise capping limits, add more reps, or wait until the capping period resets.
+
+**`SpamBlocked`:**
+> The record was identified as spam by a SpamCheck pre-routing step and blocked before any distribution assignment.
+> This is intentional router behaviour — no assignment was made and no stages were evaluated. Report the spam block and ask the admin whether to adjust the spam check threshold or manually process this record.
 
 **`NotTriggered`:**
 > The router flow did not fire. First check the router `status` from Step 3:

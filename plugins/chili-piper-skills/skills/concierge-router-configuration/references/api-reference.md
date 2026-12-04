@@ -12,7 +12,7 @@ Field names verified against the live public Edge API spec, 2026-07-15 (v1.287.2
 | `concierge-router-create` | `POST /v1/org/concierge/routers/concierge` | Create — **publishes live immediately** |
 | `concierge-router-update` | `PUT /v1/org/concierge/routers/concierge/{routerId}` | Per-dimension update (routing: full-replace or overlay — § Representability) — **live immediately** |
 | `concierge-router-delete` | `DELETE /v1/org/concierge/routers/concierge/{routerId}` | Delete — irreversible; the router's public form URL stops working |
-| `rule-list` | — | Rules for rows: filter `{ruleBuilderVersion: ["ExplicitV1"], workspaceId}` — no `routerId` |
+| `rule-list` | — | Rules for rows: filter `{workspaceId}` — no `routerId` |
 | `enrichment-waterfall-list` | `GET` (read-only) | Enrichment waterfalls for `routingSteps` → input `{workspaceId*, pagination?}`; returns `{results: [{id, name, isCustom, isTemplate, fields, tiedToDataField?, exclusivelyFor?, metadata}], total, page, pageSize}` (CEH-11541) |
 | `distribution-list-put` | — | Distributions → `{results: [...], total, page, pageSize}` — iterate `results` (CEH-11548); name = `published.name`, ID = `id` |
 | `meeting-type-list` / `user-find` | — | Resolve meeting types / users for Schedule outcomes |
