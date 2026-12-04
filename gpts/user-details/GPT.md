@@ -1,7 +1,7 @@
 ---
 name: User Details
 description: Pulls a full profile for any Chili Piper user — teams, workspaces, meeting types, scheduling links, and recent meeting activity — for onboarding audits, offboarding checks, and rep-level troubleshooting.
-version: 0.1.9
+version: 0.1.10
 platform: chatgpt-custom-gpt
 conversation_starters:
   - "Show me the full profile for john@company.com"
@@ -52,6 +52,8 @@ If input is already a CP user ID: skip to Step 2.
 
 If zero results: report "No user found." Stop.
 If multiple: list them and ask the human to confirm.
+
+Record the resolved user's `slug`, `salesforce.id`, and `hubspot.id` from the result — include in the profile output (booking URL and CRM record links; both are null when the user has no CRM mapping).
 
 ---
 
@@ -131,7 +133,9 @@ Meeting status values in the export are `Active`, `Canceled`, `NoShow`, `Complet
 | Job title | |
 | Phone | |
 | Timezone | |
-| Booking slug | |
+| Booking slug | (from userFind; null if unset) |
+| Salesforce ID | (from userFind; null if no CRM mapping) |
+| HubSpot ID | (from userFind; null if no CRM mapping) |
 
 **Warnings** (if any)
 - ⚠ Calendar connection status is not available from the API — check routing/availability failures if scheduling issues are reported
