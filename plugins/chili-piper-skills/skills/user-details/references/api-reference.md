@@ -7,7 +7,7 @@ live MCP responses. Load the section a Process step points to; don't guess field
 
 | Tool | What it returns |
 |------|----------------|
-| `user-find` | Search by email or name → `id`, `name`, `email`, `isSuperAdmin`, `licenses` (object), `workspaces` (array of workspaceId strings), `personalWorkspaceId` |
+| `user-find` | Search by email or name → `id`, `name`, `email`, `isSuperAdmin`, `licenses` (object), `workspaces` (array of workspaceId strings), `personalWorkspaceId`, `slug`, `salesforce.id`, `hubspot.id` (null when no CRM mapping — CEH-12010) |
 | `user-read` | Full user record (same fields as a user-find result item, unwrapped) — see § user-read field names |
 | `workspace-list` | All workspaces → array of `{id, name, nrOfUsers}` — the identifier is `id` (NOT `workspaceId`) |
 | `team-list-put` | Teams filtered by `member: [userId]` (server-side) — see § team-list-put |
