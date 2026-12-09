@@ -14,6 +14,9 @@ The exact profile layout. Render in this order; omit the Recent activity table i
 | User ID | |
 | Super Admin | true / false |
 | Licenses | distro, chiliCalOrg, concierge, … (list enabled boolean flags); Tier: RoutingAndScheduling / Experiences / ChiliDataPlatform (if set) |
+| Booking slug | (from user-find; null if unset) |
+| Salesforce ID | (from user-find; null if no CRM mapping) |
+| HubSpot ID | (from user-find; null if no CRM mapping) |
 
 **Warnings** (if any)
 - ⚠ Calendar connection status is not available from the API — check routing/availability failures if scheduling issues are reported

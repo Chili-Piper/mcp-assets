@@ -143,6 +143,7 @@ What a failure code means and what to do about it. Check here before hypothesisi
 | Rule revision conflict | 409 | Re-fetch with `rule-list` and retry that one rule. Revisions go stale fast. |
 | `DecodingFailure at .x.y` | 400 | Input validation, rejected before anything was created. Nothing left behind, safe to retry. Often a missing `type` discriminator on a union branch: **`type` equals the variant's schema title**; set it explicitly on every union branch. |
 | `Proxied call error: <business rule>` on `web-experience-create` | 4xx | **The draft was already created and survived the rejection.** Retrying mints a second one. It does not show in `web-experience-list` and `web-experience-get` errors on it, so stop, tell the customer, and give them the workspace journeys link. |
+| `edge.web-experience-invalid-content` on `web-experience-create` / `-update` | 400 | Content validation failed. The message names the field (`trigger`, `conversation`, or `languageSettings`), the location within it, and what is expected. Fix the content and retry. Edge returns this before persisting, so nothing is left behind (safe to retry). Added in WEBCC-6281 (edge PR #2730, 2026-12-04). |
 | Rename rejected while someone is editing | 423 | A lock, not a failure to retry around. Someone has the draft open in the app's builder. |
 | Missing scope | 403 | **The response names the operation it wanted.** That is the one place the API tells you what a credential can do, so read it rather than guessing. Fixed in Command Center under API keys. |
 
