@@ -39,7 +39,7 @@ any transition can land in [Error{message}] → surface message, escalate
 3. `distro-router-update` with `{name?, description?, routing}` — `routing` always included (400 `RouterRoutingRequired` without it).
 4. **Activation state is preserved**: an `Active` router stays active and the new config goes live immediately (say so in the plan); an `Inactive` one stays inactive. The overlay applies to the router's editable **draft**, so unpublished app edits are part of what gets published — mention this if the `get` looks different from what the human expects.
 5. Verify: re-`get`, compare rows/catch-all to the plan.
-6. On a typed 422: the update is **NOT rolled back**. Publish failure → changes sit on an unpublished draft, prior config still live. Re-activation failure → new config published but router `Inactive`. Surface the message and direct the human to fix/activate in the Distro app.
+6. On a typed 422: the update is **NOT rolled back**. Publish failure → changes sit on an unpublished draft, prior config still live. Re-activation failure → new config published but router `Inactive`. Surface the message and direct the human to fix/activate in the CRM Routing (formerly Distro) app.
 
 ## Deactivate (async)
 

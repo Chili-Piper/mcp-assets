@@ -1,12 +1,12 @@
 ---
-description: Guides you through building a complete Concierge web-form router from scratch — teams, meeting types, rules, distributions, and the live router — with a confirmation checkpoint before anything is created.
+description: Guides you through building a complete Form Scheduling (formerly Concierge) web-form router from scratch — teams, meeting types, rules, distributions, and the live router — with a confirmation checkpoint before anything is created.
 argument-hint: "[workspace] [requirements] [--build]"
 allowed-tools: [Read]
 ---
 
 # /build-concierge-router
 
-Build a new Concierge router end to end using the `concierge-router-builder` skill.
+Build a new Form Scheduling router end to end using the `concierge-router-builder` skill.
 
 > ⚠️ This skill **writes to Chili Piper** and publishes a **live** router. It creates many
 > objects (teams, meeting types, rules, distributions) and is **not transactional** — a

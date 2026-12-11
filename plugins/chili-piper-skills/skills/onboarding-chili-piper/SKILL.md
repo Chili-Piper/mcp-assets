@@ -59,7 +59,7 @@ Connection guide: help article [50430350863635](https://help.chilipiper.com/hc/e
 
 - A new or evaluating Chili Piper customer wants to get set up.
 - Someone wants to connect Chili Piper to their CRM and calendar and stand up routing and scheduling.
-- A customer wants a guided setup before touching Distro, Concierge, Handoff or scheduling links.
+- A customer wants a guided setup before touching CRM Routing (formerly Distro), Form Scheduling (formerly Concierge), Handoff or scheduling links.
 
 ## When not to use
 
@@ -91,7 +91,7 @@ Connection guide: help article [50430350863635](https://help.chilipiper.com/hc/e
 
 1. **If the MCP is not connected** (no credential, or `health-ping` fails): the server URL is `https://fire.chilipiper.com/api/fire-edge/v1/org/mcp` (HTTP transport) for every client. Ask which client they are in → `references/build-patterns.md` § Access and prerequisites, and § MCP (connecting an AI assistant). Name two things early: **Gemini CLI needs the `X-MCP-Schema-Dialect: gemini` header**, and **some Claude accounts need Owner approval** for connectors, which is a Claude setting. Prefer a Super Admin's OAuth, or an API key scoped to cover the whole build. A Workspace Admin's OAuth works too, but cannot add users, assign licences or map data fields.
 2. **Read the account as one parallel batch, counting rather than fetching** → `references/account-baseline.md` § What to read.
-3. **State back what you found** (tenant, licensed products, CRM, write capability, existing structure) and each setup prerequisite as ready / not ready / not needed yet: tenant login, CRM connected, a connected calendar to test against, test page access for Concierge, the Salesforce package. Say which ones block today's build.
+3. **State back what you found** (tenant, licensed products, CRM, write capability, existing structure) and each setup prerequisite as ready / not ready / not needed yet: tenant login, CRM connected, a connected calendar to test against, test page access for Form Scheduling, the Salesforce package. Say which ones block today's build.
 
 ### Phase 1 - Interview
 
@@ -140,8 +140,8 @@ Emit the who / what / why list for anything this session could not do (`referenc
 - [ ] 2. Ownership objects, and precedence if more than one
 - [ ] 2b. How the pool divides
 - [ ] 3. What fires each motion
-- [ ] 3b. Where routing data comes from (Concierge)
-- [ ] 3c. Who should not get a meeting, and the catch-all (Concierge; Handoff asks the catch-all only)
+- [ ] 3b. Where routing data comes from (Form Scheduling)
+- [ ] 3c. Who should not get a meeting, and the catch-all (Form Scheduling; Handoff asks the catch-all only)
 - [ ] 4. Who the reps are
 - [ ] 5. Tech stack
 
@@ -157,7 +157,7 @@ Emit the who / what / why list for anything this session could not do (`referenc
 - [ ] Every asset was read back after creation, not trusted from the create response.
 - [ ] Leads route to someone on every path, including the catch-all.
 - [ ] Every distribution member reads `availabilityConfigured`.
-- [ ] Concierge: `concierge-route-by-slug` run per segment **with an interval** (`references/concierge.md` § Verify).
+- [ ] Form Scheduling: `concierge-route-by-slug` run per segment **with an interval** (`references/concierge.md` § Verify).
 - [ ] Handoff: `handoff-init` run per row as a real rep, never followed by `handoff-schedule` (`references/handoff.md` § Verify).
 
 ## Checkpoint
@@ -165,7 +165,7 @@ Emit the who / what / why list for anything this session could not do (`referenc
 Two stops, matching `human_decision_point`:
 
 1. **The plan.** Nothing is created until the customer has confirmed the Onboarding Plan.
-2. **Every write.** Each create or update goes through the client's approval prompt; never suppress it. Adding users gets its own stop before the first invite (`references/dimensions.md` § 4). A Concierge router and a Chat web experience publish live on create, so confirm those on their own.
+2. **Every write.** Each create or update goes through the client's approval prompt; never suppress it. Adding users gets its own stop before the first invite (`references/dimensions.md` § 4). A Form Scheduling router and a Chat web experience publish live on create, so confirm those on their own.
 
 ## Executor dispatch
 
@@ -173,8 +173,8 @@ Where the other skills in this plugin are installed, prefer them over raw calls.
 
 | Need | Skill |
 |------|-------|
-| Build or adjust a Distro router | `distro-router-configuration` |
-| Build a Concierge router | `concierge-router-builder`, `concierge-router-configuration` |
+| Build or adjust a CRM Routing router | `distro-router-configuration` |
+| Build a Form Scheduling router | `concierge-router-builder`, `concierge-router-configuration` |
 | Build a Handoff router | `handoff-router-configuration` |
 | Scheduling links | `scheduling-link-management` |
 | Meeting types | `meeting-type-management` |

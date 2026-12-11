@@ -10,13 +10,13 @@ Take any further priorities as free text and sequence them in the plan. Map each
 
 | # | Label | Description |
 |---|---|---|
-| 1 | Concierge | Someone fills in a form on your site and books a meeting there and then. |
+| 1 | Form Scheduling (formerly Concierge) | Someone fills in a form on your site and books a meeting there and then. |
 | 2 | Chat | A conversation on your site qualifies the visitor, then books a meeting or hands them to a rep. |
 | 3 | Handoff | A rep books a meeting on a colleague's calendar and passes the prospect over. |
-| 4 | Distro | A new or updated Salesforce record is assigned to the right rep. |
+| 4 | CRM Routing (formerly Distro) | A new or updated Salesforce record is assigned to the right rep. |
 | 5 | ChiliCal | A bookable link the rep sends out, backed by their real availability. |
 
-Offer the first four the account can use, in that order. Drop what the tier does not cover (`account-baseline.md`) and drop Distro on a HubSpot org. ChiliCal is on every tier, so it is always last. If fewer than four survive, ask with fewer. Do not reword the descriptions or add team, page or rep names nobody mentioned.
+Offer the first four the account can use, in that order. Drop what the tier does not cover (`account-baseline.md`) and drop CRM Routing on a HubSpot org. ChiliCal is on every tier, so it is always last. If fewer than four survive, ask with fewer. Do not reword the descriptions or add team, page or rep names nobody mentioned.
 
 ## 2. Ownership
 
@@ -43,21 +43,21 @@ Ownership resolves on the CRM user's email, so unmapped CRM users are not a bloc
 
 Whatever ownership does not catch goes to a round-robin pool: is it divided by territory, segment, product, or not at all? Take their division at face value. Capping, weighting and business hours are usually defaults, not questions.
 
-On Concierge, say what the division needs when they choose it. A split the form carries is free. A split on something the form does not carry (usually territory) needs enrichment before routing, which needs a provider configured in Command Center. Name that as a prerequisite now, not at the build.
+On Form Scheduling, say what the division needs when they choose it. A split the form carries is free. A split on something the form does not carry (usually territory) needs enrichment before routing, which needs a provider configured in Command Center. Name that as a prerequisite now, not at the build.
 
-Flexible or Strict round-robin is per product: default Flexible on Concierge and Chat and say why in a line (more available times, more bookings); on Handoff, ask. Details in the product files.
+Flexible or Strict round-robin is per product: default Flexible on Form Scheduling and Chat and say why in a line (more available times, more bookings); on Handoff, ask. Details in the product files.
 
 ## 3. What fires each motion
 
-A motion with no confirmed trigger is a guess. Get it concrete: which form, on which page, on which platform (HubSpot, Marketo and Pardot submit different field names); which Salesforce object and field change fires Distro; what point in the rep's day starts a Handoff. A trigger outside the org's tier is a tier-upgrade handoff (Phase 4). **Do not enter Phase 2 with this blank.** The form platform says nothing about the CRM: a HubSpot form on a Salesforce org needs no HubSpot connection (`build-patterns.md` § One CRM).
+A motion with no confirmed trigger is a guess. Get it concrete: which form, on which page, on which platform (HubSpot, Marketo and Pardot submit different field names); which Salesforce object and field change fires CRM Routing; what point in the rep's day starts a Handoff. A trigger outside the org's tier is a tier-upgrade handoff (Phase 4). **Do not enter Phase 2 with this blank.** The form platform says nothing about the CRM: a HubSpot form on a Salesforce org needs no HubSpot connection (`build-patterns.md` § One CRM).
 
-## 3b. Concierge: where the routing data comes from
+## 3b. Form Scheduling: where the routing data comes from
 
-The decision runs the moment the form submits. Ask which population the segment must cover, and make sure net-new has somewhere to land. **Recommend the form**: a form value exists for every submitter, while a CRM value only resolves for people already in the CRM. Live enrichment is the middle ground. Say which you recommend and why, then let them choose (`routing-data.md`). Skip this for Distro and Handoff, which have no form. Handoff has its own net-new question, whether reps book prospects the CRM does not have, and it is settled at the catch-all (`handoff.md`).
+The decision runs the moment the form submits. Ask which population the segment must cover, and make sure net-new has somewhere to land. **Recommend the form**: a form value exists for every submitter, while a CRM value only resolves for people already in the CRM. Live enrichment is the middle ground. Say which you recommend and why, then let them choose (`routing-data.md`). Skip this for CRM Routing and Handoff, which have no form. Handoff has its own net-new question, whether reps book prospects the CRM does not have, and it is settled at the catch-all (`handoff.md`).
 
 Chat is different: a journey can enrich, read the CRM and ask the visitor, one after another, so never make Chat pick one source. Ask which fields the conversation should ask for outright, and whether an enrichment provider is available. Set **Skip if known** on the Send Data Field row so a returning visitor is not asked twice (help 27532198601107).
 
-## 3c. Concierge: who should not get a meeting
+## 3c. Form Scheduling: who should not get a meeting
 
 Ask directly, as open text: personal email addresses, competitors, students and job seekers, existing customers, unsupported regions, a size floor. Then settle the catch-all: does someone who matches no booking rule get turned away or picked up by an SDR? Build detail in `concierge.md`.
 

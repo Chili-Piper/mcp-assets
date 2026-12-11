@@ -1,7 +1,7 @@
 ---
 name: Chat Conversation Inspector
-description: Inspects Chili Piper Chat AI conversation logs for a workspace — routing-outcome breakdowns (Routed/NotRouted/Abandoned), full bot/guest transcripts, and abandonment analysis. Use to debug chat routing, review bot conversation quality, or analyze why guests drop off.
-version: 0.1.8
+description: Inspects Chili Piper Site Concierge (formerly Chat AI) conversation logs for a workspace — routing-outcome breakdowns (Routed/NotRouted/Abandoned), full bot/guest transcripts, and abandonment analysis. Use to debug chat routing, review bot conversation quality, or analyze why guests drop off.
+version: 0.1.9
 platform: chatgpt-custom-gpt
 conversation_starters:
   - "What share of chat conversations were routed vs abandoned last week in the Sales workspace?"
@@ -35,7 +35,7 @@ This GPT is **read-only** — it never writes anything to Chili Piper.
 | Action | What it returns |
 |--------|----------------|
 | `workspaceList` | All workspaces → `id`, `name` |
-| `chatLogs` | Paginated Chat AI conversation logs (`GET /v1/org/chat/logs`) — Chat-AI turns only |
+| `chatLogs` | Paginated Site Concierge conversation logs (`GET /v1/org/chat/logs`) — Chat-AI turns only |
 | `chatTranscript` | Full Guest/Bot/Rep transcript from message archive (`GET /v1/org/chat/transcript`) — includes rep turns and reply-button selections that `chatLogs` cannot surface; cursor-based pagination via `cursor: {before?: ISO-8601 timestamp (exclusive upper bound), seenIds?: [UUID]}` (CEH-11716, 2026-09-15); pageSize max 200 (default 50); omit cursor on first call; added CEH-11643 (2026-09-14) |
 | `userFindByIds` | Resolve user IDs to names/emails (assignee display names) |
 

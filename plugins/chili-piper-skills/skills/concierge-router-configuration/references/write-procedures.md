@@ -1,6 +1,6 @@
 # Write procedures — concierge-router-configuration
 
-> ⚠️ **Destructive & irreversible — there is no bulk undo.** Concierge routers are
+> ⚠️ **Destructive & irreversible — there is no bulk undo.** Form Scheduling (formerly Concierge) routers are
 > **always-live**: there is no Inactive state or activation step, so every write below
 > changes the live public form the moment it succeeds. Run these only after the dry-run
 > plan is confirmed by the human (see SKILL.md § Checkpoint):

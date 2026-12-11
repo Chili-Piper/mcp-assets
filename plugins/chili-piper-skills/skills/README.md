@@ -94,7 +94,7 @@ Every skill carries a QA maturity level (tracked in [`docs/QA.md`](../../../docs
 | [availability-inspector](availability-inspector/SKILL.md) | Diagnoses why a rep or team has no available slots | `verified` |
 | [concierge-debugger](concierge-debugger/SKILL.md) | Traces why a specific lead didn't book | `verified` |
 | [distro-debugger](distro-debugger/SKILL.md) | Debugs why a CRM record was routed (or not) through a distribution — rule stage by rule stage | `draft` |
-| [chat-conversation-inspector](chat-conversation-inspector/SKILL.md) | Inspects Chat AI conversation logs — routing outcomes, transcripts, abandonment analysis | `draft` |
+| [chat-conversation-inspector](chat-conversation-inspector/SKILL.md) | Inspects Site Concierge (formerly Chat AI) conversation logs — routing outcomes, transcripts, abandonment analysis | `draft` |
 | [org-meeting](org-meeting/SKILL.md) | Org-wide (and single-tenant) meeting volume and health snapshot | `verified` |
 | [distribution-analysis](distribution-analysis/SKILL.md) | Analyzes a round-robin distribution — meeting counts by rep, imbalance vs. weights, skew, cancellations | `verified` |
 
@@ -112,18 +112,18 @@ Every skill carries a QA maturity level (tracked in [`docs/QA.md`](../../../docs
 | Skill | What it does | Maturity |
 |-------|-------------|:--------:|
 | [meeting-type-management](meeting-type-management/SKILL.md) | Manages team meeting types and their email/SMS reminders — durations, invite text, limits (writes/destructive) | `draft` |
-| [distro-router-configuration](distro-router-configuration/SKILL.md) | Manages Distro lead-routing routers — full lifecycle with async status polling (writes/destructive) | `draft` |
+| [distro-router-configuration](distro-router-configuration/SKILL.md) | Manages CRM Routing (formerly Distro) lead-routing routers — full lifecycle with async status polling (writes/destructive) | `draft` |
 | [handoff-router-configuration](handoff-router-configuration/SKILL.md) | Manages Handoff routers — rep-to-rep routing rules; always-live writes (writes/destructive) | `draft` |
-| [concierge-router-configuration](concierge-router-configuration/SKILL.md) | Manages Concierge web-form routers — routing, forms, branding; always-live writes (writes/destructive) | `draft` |
+| [concierge-router-configuration](concierge-router-configuration/SKILL.md) | Manages Form Scheduling (formerly Concierge) web-form routers — routing, forms, branding; always-live writes (writes/destructive) | `draft` |
 | [scheduling-link-management](scheduling-link-management/SKILL.md) | Manages scheduling links across all four admin types (writes/destructive) | `draft` |
-| [concierge-router-builder](concierge-router-builder/SKILL.md) | Guided end-to-end build of a new Concierge web-form router — teams, meeting types, rules, distributions, and the live router (writes/multi-object) | `draft` |
+| [concierge-router-builder](concierge-router-builder/SKILL.md) | Guided end-to-end build of a new Form Scheduling web-form router — teams, meeting types, rules, distributions, and the live router (writes/multi-object) | `draft` |
 | [onboarding-chili-piper](onboarding-chili-piper/SKILL.md) | Guided self-serve onboarding, account baseline, interview, confirmed plan, then shared assets and each product built in turn; dispatches to the skills above (writes/multi-object) | `draft` |
 
 ### Web integration (read-only)
 
 | Skill | What it does | Maturity |
 |-------|-------------|:--------:|
-| [chiliforms-configuration](chiliforms-configuration/SKILL.md) | Builds a ChiliForms embed (a web form generated from a Concierge router) for customers without their own form, as a ready-to-paste snippet with troubleshooting. Existing forms are pointed to the Concierge snippet | `tested` |
+| [chiliforms-configuration](chiliforms-configuration/SKILL.md) | Builds a ChiliForms embed (a web form generated from a Form Scheduling router) for customers without their own form, as a ready-to-paste snippet with troubleshooting. Existing forms are pointed to the Form Scheduling snippet | `tested` |
 
 ### Guest-side booking (no account)
 
