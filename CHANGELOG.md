@@ -5,6 +5,10 @@ All notable changes to the official Chili Piper Skills are recorded here. The re
 ## [Unreleased]
 
 ### Added
+- **`chili-piper-guest` 0.6.0:** `booking-link-describe` form fields can carry `type` and
+  allowed `values` ([edge-fire-service PR #2906](https://github.com/Chili-Piper/edge-fire-service/pull/2906)).
+  The agent sends one of the listed values exactly as written (the guest says "Madrid", it
+  sends "Spain"), so the company's routing matches, and asks the guest when none fits.
 - **`chili-piper-guest` 0.5.0:** documents live calls and meeting-attempt links
   ([edge-fire-service PR #2577](https://github.com/Chili-Piper/edge-fire-service/pull/2577)):
   the `live-call-offered` outcome of `booking-slots-find` with its `liveCall` offer,

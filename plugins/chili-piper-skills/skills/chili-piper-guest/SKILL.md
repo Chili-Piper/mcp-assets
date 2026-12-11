@@ -2,7 +2,7 @@
 name: chili-piper-guest
 description: For an AI agent acting for a guest of a company that uses Chili Piper — book a meeting, get a phone call from a rep now, ask the company a question, or view, reschedule, cancel or add to a calendar a booked meeting. Uses the public Chili Piper guest MCP or plain HTTPS; no account or API key.
 metadata:
-  version: 0.5.0
+  version: 0.6.0
   references:
     - mcp-reference
     - mcp-live-call
@@ -114,7 +114,8 @@ If a required input is missing, ask for it in one sentence.
      Path A only.
    - Any other link → give the person the link to book in a browser.
 3. **Collect the form fields** the link asks for. Ask only for required fields you do not
-   have. Never invent values.
+   have. Never invent values. When a field lists its allowed `values`, send one of them
+   exactly as written: map the person's answer to it (they say "Madrid", you send "Spain").
 4. **Find open times** (up to 7 days per call). Show 3–5 options in the person's time zone,
    or pick the slot that matches `preferred_times`. Path A: if the link offers more than
    one meeting type or location, tell the person and let them choose. If the company
