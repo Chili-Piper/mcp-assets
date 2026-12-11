@@ -22,19 +22,19 @@ If a sentence would be true for two products, it belongs here rather than in a p
 | Distribution type | Used by |
 |---|---|
 | Meeting | Form Scheduling (formerly Concierge), Chat, Handoff, ChiliCal |
-| Prospect/Record | Lead Routing (formerly Distro), Form Scheduling |
+| Prospect/Record | CRM Routing (formerly Distro), Form Scheduling |
 | Conversation | Chat |
 
 So one Meeting distribution can serve an inbound Form Scheduling router, an SDR-to-AE Handoff and a ChiliCal round-robin link. Ask which of those the pool is for before you set `assignmentType` on `distribution-create`, because the type is what limits reuse.
 
-**Rules are reusable across every product, but reuse is limited by data source, not by product.** Help 30080073275027: "Any Rule can be reused on multiple Journeys or Routers across your products (Chat, Form Scheduling, Lead Routing, and Handoff)." The MCP agrees: `rule.product` is optional and `rule-list` filters by workspace, not product. That is true of the rule as an object, and it is the part that misleads: **a rule attaches anywhere, and then evaluates against whatever data that motion actually has.**
+**Rules are reusable across every product, but reuse is limited by data source, not by product.** Help 30080073275027: "Any Rule can be reused on multiple Journeys or Routers across your products (Chat, Form Scheduling, CRM Routing, and Handoff)." The MCP agrees: `rule.product` is optional and `rule-list` filters by workspace, not product. That is true of the rule as an object, and it is the part that misleads: **a rule attaches anywhere, and then evaluates against whatever data that motion actually has.**
 
 So check the rule's `DataSource` before reusing it, not just its conditions (`routing-data.md`):
 
-- **`DF` rules do not travel.** They read the form layer, so they only evaluate where a form submission exists. Attach a `DF` rule to a Lead Routing router, which fires from a CRM record with no submission behind it, and it matches nothing. No error, no warning, just a path that never fires.
+- **`DF` rules do not travel.** They read the form layer, so they only evaluate where a form submission exists. Attach a `DF` rule to a CRM Routing router, which fires from a CRM record with no submission behind it, and it matches nothing. No error, no warning, just a path that never fires.
 - **`SF` / `HS` and ownership rules travel everywhere.** They read the CRM record, which every motion has by the time it routes.
 
-The practical consequence for the build: a Form Scheduling router segmenting on form values cannot hand those rules to Lead Routing, so the second product needs its own rules reading the CRM equivalents of the same idea. Say that when it comes up, because "we already built the segmentation" is exactly what a customer will reasonably assume.
+The practical consequence for the build: a Form Scheduling router segmenting on form values cannot hand those rules to CRM Routing, so the second product needs its own rules reading the CRM equivalents of the same idea. Say that when it comes up, because "we already built the segmentation" is exactly what a customer will reasonably assume.
 
 Name rules for the *condition* they express (`ENT by revenue`, `Owned by an AE`), not for the router that first used one, or the second product to need it will not find it. Where the same idea exists in both layers, put the source in the name (`ENT by revenue (form)` vs `ENT by revenue (SF)`), so the one that cannot travel is obvious at a glance.
 
@@ -138,7 +138,7 @@ An **ownership** rule needs more than the others: `CreateOwnershipRuleRequest` r
 
 ## Universal routing pattern
 
-Applies to Form Scheduling, Lead Routing, Handoff and Chat. Build the router as:
+Applies to Form Scheduling, CRM Routing, Handoff and Chat. Build the router as:
 
 1. **Segment** by a firmographic field. Check the source first (`routing-data.md`): a segment on a CRM field only covers known prospects.
 2. **Ownership-first with round-robin fallback**: an owned record goes to its owner, otherwise round-robin across the segment pool.

@@ -1,6 +1,6 @@
 # Routing model — distro-router-configuration
 
-Lead Routing (formerly Distro) routing is **lead routing**: rows pair a rule (conditions) with a **distribution** (the assignee pool). There is no meeting type on rows — that's Concierge/Handoff. The catch-all is a distribution too.
+CRM Routing (formerly Distro) routing is **lead routing**: rows pair a rule (conditions) with a **distribution** (the assignee pool). There is no meeting type on rows — that's Concierge/Handoff. The catch-all is a distribution too.
 
 ## The write shape (`routing` on create/update)
 
@@ -42,7 +42,7 @@ routing: {
 - A sent row whose `ruleId` matches nothing is **appended** as a new route.
 - The **trigger and `routingSteps` are replaced** from what you send — an empty or absent `routingSteps` **clears** them, so read them back from the `get` and resend them (carrying each step's `id` keeps it, and variables referencing it, stable).
 - `Unrepresentable` outcomes (or `representable: false` at the top) **no longer block updates** — the flag only means the lossy summary doesn't round-trip exactly. The overlay edits such routers safely, changing only what you address by `ruleId`.
-- The overlay applies to the router's editable **draft** (unpublished edits made in the Lead Routing app are part of the base) and the result is republished.
+- The overlay applies to the router's editable **draft** (unpublished edits made in the CRM Routing app are part of the base) and the result is republished.
 
 To update: start from the current summary, build write rows (`{ruleId, distributionId, actions}` from each `Route` outcome), apply the changes, and send the **complete row set** — don't rely on omitted rows surviving the overlay.
 

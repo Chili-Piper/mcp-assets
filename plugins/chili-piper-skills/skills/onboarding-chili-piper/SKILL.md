@@ -59,7 +59,7 @@ Connection guide: help article [50430350863635](https://help.chilipiper.com/hc/e
 
 - A new or evaluating Chili Piper customer wants to get set up.
 - Someone wants to connect Chili Piper to their CRM and calendar and stand up routing and scheduling.
-- A customer wants a guided setup before touching Lead Routing (formerly Distro), Form Scheduling (formerly Concierge), Handoff or scheduling links.
+- A customer wants a guided setup before touching CRM Routing (formerly Distro), Form Scheduling (formerly Concierge), Handoff or scheduling links.
 
 ## When not to use
 
@@ -173,7 +173,7 @@ Where the other skills in this plugin are installed, prefer them over raw calls.
 
 | Need | Skill |
 |------|-------|
-| Build or adjust a Lead Routing router | `distro-router-configuration` |
+| Build or adjust a CRM Routing router | `distro-router-configuration` |
 | Build a Form Scheduling router | `concierge-router-builder`, `concierge-router-configuration` |
 | Build a Handoff router | `handoff-router-configuration` |
 | Scheduling links | `scheduling-link-management` |

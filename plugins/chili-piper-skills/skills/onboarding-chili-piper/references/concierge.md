@@ -6,7 +6,7 @@ Inbound form routing. Read `shared-assets.md` first: teams, rules, distributions
 
 **Gate before `concierge-router-create`:** is the mapping table filled (field names, submitted values, CRM targets)? Do you have a URL for **every** Redirect, including the catch-all, from the customer rather than a placeholder? Is the catch-all outcome one they chose? Does every Schedule path carry the `crmActions` the plan agreed, including record creation for net-new and the ownership update if they asked for it? The create publishes live, so there is no draft to fix afterwards.
 
-`concierge-router-create` publishes live in one step. **Form Scheduling and Handoff routers cannot be created inactive**, so a successful create is live immediately. A create that fails to publish leaves nothing behind: the router is deleted again and a 422 names the reason, so fix it and retry. Lead Routing (formerly Distro) is the exception: `distro-router-activate` / `-deactivate` let a Lead Routing router be built inactive and reviewed before it fires on live records.
+`concierge-router-create` publishes live in one step. **Form Scheduling and Handoff routers cannot be created inactive**, so a successful create is live immediately. A create that fails to publish leaves nothing behind: the router is deleted again and a 422 names the reason, so fix it and retry. CRM Routing (formerly Distro) is the exception: `distro-router-activate` / `-deactivate` let a CRM Routing router be built inactive and reviewed before it fires on live records.
 
 In the app a router is a flow of nodes; the MCP exposes it flattened, as an ordered `routing` matrix plus trigger config. For exact field shapes on `routing`, `assignment`, `timeout`, `crmActions` and the four trigger kinds (`form`, `thirdPartyForm`, `inAppButton`, `routerLink`), read the live schema with `describe-tools` on `concierge-router-create` rather than working from memory. Describe it on its own with `includeOutputSchema: false`; even input-only it is large (`build-patterns.md` § Reading the account). The gotchas the schema will not warn you about:
 
@@ -86,11 +86,11 @@ Worth raising in the same breath, since it is one conversation:
 
 **Use only the family matching the connected CRM.** The schema exposes both and will not stop you picking wrong (`build-patterns.md` § One CRM).
 
-**Do not build `ConvertLead`.** Lead conversion is a Lead Routing capability: Form Scheduling does not execute it, and the API rejects adding it with a 400. A customer who asks about converting leads on booking wants Lead Routing lead conversion instead (`distro.md`). If a router you inherit already has one, it can be read and removed through `concierge-router-get` / `-update`.
+**Do not build `ConvertLead`.** Lead conversion is a CRM Routing capability: Form Scheduling does not execute it, and the API rejects adding it with a 400. A customer who asks about converting leads on booking wants CRM Routing lead conversion instead (`distro.md`). If a router you inherit already has one, it can be read and removed through `concierge-router-get` / `-update`.
 
 ## Data timing
 
-The one thing to establish before building a segment: ask which population it must cover, then make sure net-new has somewhere to land rather than silently hitting catch-all. This is a Form Scheduling question specifically; Lead Routing starts from a record that already exists, and Handoff's version of it (a rep booking someone the CRM has never seen) is settled at the Handoff router's catch-all. What each population can actually be routed on → `routing-data.md`.
+The one thing to establish before building a segment: ask which population it must cover, then make sure net-new has somewhere to land rather than silently hitting catch-all. This is a Form Scheduling question specifically; CRM Routing starts from a record that already exists, and Handoff's version of it (a rep booking someone the CRM has never seen) is settled at the Handoff router's catch-all. What each population can actually be routed on → `routing-data.md`.
 
 ## Deployment snippet
 

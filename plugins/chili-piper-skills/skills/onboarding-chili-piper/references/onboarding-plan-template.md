@@ -51,7 +51,7 @@ Any row you cannot fill is a segment that is **not** in this build. Do not creat
 ### CRM actions per Schedule path
 - [ ] Meeting logged against the record - `SalesforceCreateEvent` / `HubspotCreateEngagement`. Related to {Account | Opportunity | Case | Campaign | nothing}, delete on cancellation {yes | no}
 - [ ] Record ownership updated to the booked host? {yes | no} - asked, per motion
-- [ ] Other write-back: {AddToCampaign | field updates | upsert}. Not `ConvertLead`: conversion is a Lead Routing (formerly Distro) node
+- [ ] Other write-back: {AddToCampaign | field updates | upsert}. Not `ConvertLead`: conversion is a CRM Routing (formerly Distro) node
 - [ ] Pre-routing steps: {SpamCheck | Enrichment waterfall | none} - these run before the routes, so list them above the segments they feed
 
 ### Use cases to build (gated to licensed products)

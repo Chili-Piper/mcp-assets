@@ -56,7 +56,7 @@ Nodes worth building in deliberately, because a journey without them looks compl
 - **An email-collecting node before anything that routes.** `StartLiveChat` rejects with `Node with id: 'N' does not have an email input before` if nothing upstream has collected one. That constraint shapes the whole journey: a form comes before any branch that assigns.
 - **An assignment node on the live-chat path.** Easy to omit, and the journey still builds. Without it the chat reaches no rep at all.
 - **Wait-for-rep, with both branches.** If a rep is available, hand over. If not, say what happens instead: offer a booking link, take a message, or fall back to a different pool. Ask which, do not pick.
-- **Spam Checker and enrichment**, if the schema carries them for this widget. Both exist as routing steps on Lead Routing (formerly Distro) and on Form Scheduling, in different shapes from each other, so check what Chat's own schema takes rather than copying either.
+- **Spam Checker and enrichment**, if the schema carries them for this widget. Both exist as routing steps on CRM Routing (formerly Distro) and on Form Scheduling, in different shapes from each other, so check what Chat's own schema takes rather than copying either.
 - **Create or update the CRM record.** Without it, anything else written to the record has nothing to write to for a net-new visitor.
 
 ## Two things Chat cannot do that other motions can

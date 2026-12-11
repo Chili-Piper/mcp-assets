@@ -112,7 +112,7 @@ Every skill carries a QA maturity level (tracked in [`docs/QA.md`](../../../docs
 | Skill | What it does | Maturity |
 |-------|-------------|:--------:|
 | [meeting-type-management](meeting-type-management/SKILL.md) | Manages team meeting types and their email/SMS reminders — durations, invite text, limits (writes/destructive) | `draft` |
-| [distro-router-configuration](distro-router-configuration/SKILL.md) | Manages Lead Routing (formerly Distro) lead-routing routers — full lifecycle with async status polling (writes/destructive) | `draft` |
+| [distro-router-configuration](distro-router-configuration/SKILL.md) | Manages CRM Routing (formerly Distro) lead-routing routers — full lifecycle with async status polling (writes/destructive) | `draft` |
 | [handoff-router-configuration](handoff-router-configuration/SKILL.md) | Manages Handoff routers — rep-to-rep routing rules; always-live writes (writes/destructive) | `draft` |
 | [concierge-router-configuration](concierge-router-configuration/SKILL.md) | Manages Form Scheduling (formerly Concierge) web-form routers — routing, forms, branding; always-live writes (writes/destructive) | `draft` |
 | [scheduling-link-management](scheduling-link-management/SKILL.md) | Manages scheduling links across all four admin types (writes/destructive) | `draft` |

@@ -30,6 +30,6 @@ A segment meant to cover both needs either the field on the form, live enrichmen
 
 **Chat** hits the same thing when a visitor is anonymous, though a journey can collect and enrich during the conversation before it routes, so there is more room to fill the gap.
 
-**Lead Routing (formerly Distro) is not affected.** It fires off a CRM record that already exists, so CRM values are there when the decision runs; route on whatever field the customer wants.
+**CRM Routing (formerly Distro) is not affected.** It fires off a CRM record that already exists, so CRM values are there when the decision runs; route on whatever field the customer wants.
 
 **Handoff mostly is not.** There is no form, so `DF` rules have nothing to read, and a rep booking a prospect already in the CRM routes on any CRM field. But the trigger is just a guest email, so a rep can book someone the CRM has never seen, and that prospect matches no `SF` / `HS` rule. Give them a destination at the catch-all.

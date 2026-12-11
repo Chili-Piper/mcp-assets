@@ -38,7 +38,7 @@ Handoff paths take the same post-booking `crmActions` chain as Form Scheduling, 
 - **Ask about ownership first.** Moving the record to the AE is often the reason for the handoff. Update Ownership sets the owner to the booked host, and the help center recommends it on every path that does not already route to the owner (help 29684412579987). Ask per row, as on Form Scheduling.
 - **Booker or assignee on the HubSpot engagement.** `HubspotCreateEngagement` takes `owner: Assignee | Booker`, which sets who the engagement is assigned to and so who gets the activity in HubSpot reporting. Form Scheduling has no booker, so this is only a real choice here. Ask. `SalesforceCreateEvent` has no equivalent field.
 - **Relate the event to the deal.** `SalesforceCreateEvent` relates to the Lead or Contact by default; `relatedTo` adds an `Opportunity`, `Account` or `Case`, which only resolves when a Contact matched. HubSpot's `relatedTo` takes `Deal` (the open deal with the latest close date) or `Ticket`. When the handoff adds a colleague or extra guests, `guestsBehavior: CreateEvents` creates a child event per guest, and each guest needs their own Lead or Contact.
-- **Do not build `ConvertLead`.** The schema lists it, but Handoff rejects it with a 400 and the help center documents no Convert Lead node for Handoff routers, so treat it as on Form Scheduling: point a customer who wants conversion at Lead Routing (formerly Distro) Lead Conversion (`distro.md`).
+- **Do not build `ConvertLead`.** The schema lists it, but Handoff rejects it with a 400 and the help center documents no Convert Lead node for Handoff routers, so treat it as on Form Scheduling: point a customer who wants conversion at CRM Routing (formerly Distro) Lead Conversion (`distro.md`).
 
 ## Build
 

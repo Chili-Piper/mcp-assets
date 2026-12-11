@@ -1,12 +1,12 @@
 ---
-description: Manages Lead Routing (formerly Distro) (lead-routing) routers — list, inspect, create, update, activate/deactivate, delete — with a dry-run plan and confirmation before any write.
+description: Manages CRM Routing (formerly Distro) (lead-routing) routers — list, inspect, create, update, activate/deactivate, delete — with a dry-run plan and confirmation before any write.
 argument-hint: "<workspace> <list|get|create|update|activate|deactivate|delete> [router] [--apply]"
 allowed-tools: [Read]
 ---
 
 # /configure-distro-router
 
-Manage Lead Routing router configuration using the `distro-router-configuration` skill.
+Manage CRM Routing router configuration using the `distro-router-configuration` skill.
 
 > ⚠️ This skill **writes to Chili Piper**. It always produces a dry-run plan first; nothing is changed until you confirm. Activation starts routing live CRM records immediately; delete is irreversible.
 

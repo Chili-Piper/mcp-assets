@@ -7,7 +7,7 @@ All notable changes to the official Chili Piper Skills are recorded here. The re
 ### Changed
 - **Product renaming (plugin 1.6.1):** skills, GPTs, commands and READMEs use the new product
   names: Form Scheduling (formerly Concierge), Instant Calls from Forms (formerly Concierge Live),
-  Lead Routing (formerly Distro), Site Concierge (formerly Chat AI). Each file names the old
+  CRM Routing (formerly Distro), Site Concierge (formerly Chat AI). Each file names the old
   product once. Skill slugs, commands, MCP tool names and API values keep the old names
   ([edge-fire-service PR #2723](https://github.com/Chili-Piper/edge-fire-service/pull/2723)).
   Patch bumps: `chat-conversation-inspector` 0.1.9, `chiliforms-configuration` 0.1.2,

@@ -49,7 +49,7 @@ Every skill is built on **[progressive disclosure](docs/methodology.md)** (Anthr
 | [user-copy](plugins/chili-piper-skills/skills/user-copy/) | Copy a user's workspace/team memberships to another user | ⚠️ writes |
 | [user-offboarding](plugins/chili-piper-skills/skills/user-offboarding/) | Safely remove a departing rep, with an audit trail | ⚠️ writes |
 | [meeting-type-management](plugins/chili-piper-skills/skills/meeting-type-management/) | Manage team meeting types and their reminders — durations, invite text, booking limits | ⚠️ writes |
-| [distro-router-configuration](plugins/chili-piper-skills/skills/distro-router-configuration/) | Manage Lead Routing (formerly Distro) lead-routing routers — create, update, activate/deactivate, delete | ⚠️ writes |
+| [distro-router-configuration](plugins/chili-piper-skills/skills/distro-router-configuration/) | Manage CRM Routing (formerly Distro) lead-routing routers — create, update, activate/deactivate, delete | ⚠️ writes |
 | [handoff-router-configuration](plugins/chili-piper-skills/skills/handoff-router-configuration/) | Manage Handoff routers — rep-to-rep handoff routing rules and meeting types | ⚠️ writes |
 | [concierge-router-configuration](plugins/chili-piper-skills/skills/concierge-router-configuration/) | Manage Form Scheduling routers — web-form routing rules, forms, and branding | ⚠️ writes |
 | [scheduling-link-management](plugins/chili-piper-skills/skills/scheduling-link-management/) | Manage scheduling links — round-robin, admin one-on-one, group, ownership | ⚠️ writes |
