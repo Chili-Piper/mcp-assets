@@ -5,6 +5,10 @@ All notable changes to the official Chili Piper Skills are recorded here. The re
 ## [Unreleased]
 
 ### Added
+- **`chili-piper-guest` 0.5.1:** `booking-slots-find` takes an optional `bookingSessionId`
+  (router links only) to get meeting times in a live-call session, or after a missed call with
+  `calendarFallback: true`, without routing again
+  ([edge-fire-service PR #2866](https://github.com/Chili-Piper/edge-fire-service/pull/2866)).
 - **`chili-piper-guest` 0.5.0:** documents live calls and meeting-attempt links
   ([edge-fire-service PR #2577](https://github.com/Chili-Piper/edge-fire-service/pull/2577)):
   the `live-call-offered` outcome of `booking-slots-find` with its `liveCall` offer,

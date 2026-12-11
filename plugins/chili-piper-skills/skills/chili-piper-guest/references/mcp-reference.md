@@ -40,7 +40,7 @@ link with `supported: true`.
 | Tool | Input | Output |
 |---|---|---|
 | `booking-link-describe` | `bookingLink` | `linkType`, `routerSlug` (router only), `formFields` (`ref`, `label`, `required`) |
-| `booking-slots-find` | `bookingLink`, `guestEmail`, `guestTimezone` (IANA), `formValues` (opt, map `ref` → value), `from` (opt, default now), `days` (opt, 1–7, default 7), `meetingTypeId` (opt) | `bookingSessionId`, `outcome`, `durationMinutes`, `redirectUrl`, `startTimes`, `meetingTypeId`, `meetingTypes`, `locations` |
+| `booking-slots-find` | `bookingLink`, `guestEmail`, `guestTimezone` (IANA), `formValues` (opt, map `ref` → value), `from` (opt, default now), `days` (opt, 1–7, default 7), `meetingTypeId` (opt), `bookingSessionId` (opt, router links only: continue an existing session, see below) | `bookingSessionId`, `outcome`, `durationMinutes`, `redirectUrl`, `startTimes`, `meetingTypeId`, `meetingTypes`, `locations` |
 | `booking-create` | `bookingLink`, `bookingSessionId`, `startTime`; not for a router link: also `guestEmail`, `guestTimezone`, `formValues`; opt: `meetingTypeId`, `location` | `meetingId`, `startTime` |
 | `live-call-request` | `bookingLink`, `bookingSessionId`, `guestPhone` (opt, E.164), `meetingTypeId` (opt) | `state`, `meetingId`, `calendarFallback`, `redirectUrl` |
 | `live-call-status` | `bookingLink`, `bookingSessionId` | `state`, `meetingId`, `calendarFallback`, `redirectUrl` |
@@ -67,6 +67,16 @@ on the booking page.
 | `calendar-offered` | `startTimes` holds the open times |
 | `no-calendar` | Router link only. The company does not offer a calendar to this guest now: it sends them to `redirectUrl`, or its team contacts them live. `startTimes` is empty |
 | `live-call-offered` | Router link only. The company offers a phone call now ("talk now"); see `liveCall` and `mcp-live-call.md`. If `liveCall.calendarAlsoOffered` is `true`, `startTimes` also holds open times |
+
+**Continue a router session.** On a `live-call-offered` session, `startTimes` is empty unless
+`liveCall.calendarAlsoOffered` is `true`. To get meeting times in that session, call
+`booking-slots-find` again with its `bookingSessionId` (and the same link): the server does not
+route again, it takes the calendar of that session and returns start times, then
+`booking-create` books from the same session. Do this when `calendarAlsoOffered` is `true` and the
+person prefers a meeting, or after a missed call with `calendarFallback: true`. Without
+`bookingSessionId` the server routes again and starts a new session. Tool errors say when the
+calendar is not offered (call only, call still running, redirect, timed out) or the session is not
+found; `bookingSessionId` on a link that is not a router link is an error.
 
 **Meeting type choice.** `meetingTypes` lists the meeting types the link offers (`id`,
 `name`, `durationMinutes`). `meetingTypeId` is the one the `startTimes` are for (default:
@@ -136,8 +146,9 @@ invite (`https://<sub>.chilipiper.com/reschedule/<id>` or `/cancel/<id>`). Right
      says there are no open times, call again with `from` 7 days later.
    - `no-calendar` → the company does not offer a meeting to this person now. Tell them.
      Give them `redirectUrl` if it is set, else the booking link to use in a browser.
-   - `live-call-offered` → follow `mcp-live-call.md` (or book one of `startTimes` if
-     `liveCall.calendarAlsoOffered` and the person prefers a meeting).
+   - `live-call-offered` → follow `mcp-live-call.md` (or, if
+     `liveCall.calendarAlsoOffered` and the person prefers a meeting, call this step again
+     with the `bookingSessionId` to get `startTimes`).
 3. If `meetingTypes` has more than one item, or `locations` has more than one item, tell
    the person the options (name and duration; location `label` and `details`). For
    another meeting type, run step 2 again with its `meetingTypeId`. If the chosen location
