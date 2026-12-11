@@ -2,7 +2,7 @@
 name: chili-piper-guest
 description: For an AI agent acting for a guest of a company that uses Chili Piper — book a meeting, get a phone call from a rep now, ask the company a question, or view, reschedule, cancel or add to a calendar a booked meeting. Uses the public Chili Piper guest MCP or plain HTTPS; no account or API key.
 metadata:
-  version: 0.5.0
+  version: 0.5.1
   references:
     - mcp-reference
     - mcp-live-call
@@ -141,8 +141,10 @@ outcome `live-call-offered`).
    and for the phone number.
 4. Start the call, then check its state every few seconds until it is connected,
    completed or missed. Tell the person to answer the phone.
-5. Missed call: if the company then offers meeting times, offer to book one; else give the
-   person the company's page or link.
+5. Missed call: if the company then offers meeting times, offer to book one (call
+   `booking-slots-find` again **with the session's `bookingSessionId`**); else give the
+   person the company's page or link. The same applies if the guest picks meeting times
+   instead of the call.
 
 → `references/mcp-live-call.md`.
 
