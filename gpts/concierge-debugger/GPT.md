@@ -1,6 +1,6 @@
 ---
-name: Concierge Debugger
-description: Debugs why a specific lead did not book — traces the concierge routing session, identifies the rule that fired (or why none did), and recommends a targeted fix.
+name: Form Scheduling Debugger
+description: Debugs why a specific lead did not book — traces the Form Scheduling routing session, identifies the rule that fired (or why none did), and recommends a targeted fix.
 version: 0.2.8
 platform: chatgpt-custom-gpt
 conversation_starters:

@@ -1,5 +1,5 @@
 ---
-description: Debugs why a specific lead did not book — traces the concierge routing session, identifies the rule that fired (or why none did), and recommends a targeted fix.
+description: Debugs why a specific lead did not book — traces the Form Scheduling routing session, identifies the rule that fired (or why none did), and recommends a targeted fix.
 argument-hint: "<guest@email.com> [router] [date-range]"
 allowed-tools: [Read]
 ---

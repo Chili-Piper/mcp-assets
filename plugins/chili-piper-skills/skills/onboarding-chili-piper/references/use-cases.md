@@ -16,7 +16,7 @@ Maps a customer's stated priority to a Chili Piper motion, the license it needs,
 | "Book meetings at events" | Event motion | Form Scheduling | CRM | `concierge-router-builder` |
 | "Assign CSM/AM on closed-won or signals" | Post-sale routing | CRM Routing | Salesforce only | `distro-router-configuration` |
 | "Book from inside our product (PLG)" | In-product booking | Form Scheduling + in-app scheduling | CRM | `concierge-router-configuration`, `scheduling-link-management` |
-| "Engage target accounts on the website" | Web experiences / Site Concierge (formerly Chat AI) | Chat | CRM for ownership | `web-experience-create`, chat journey tools; search the tool list for Site Concierge strategies/guidances |
+| "Engage target accounts on the website" | Web Engagement (formerly Web Experiences) / Site Concierge (formerly Chat AI) | Chat | CRM for ownership | `web-experience-create`, chat journey tools; search the tool list for Site Concierge strategies/guidances |
 
 If a needed license is missing, it becomes a tier-upgrade handoff (`escalation.md`), not a build.
 

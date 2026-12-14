@@ -72,7 +72,7 @@ then pasted the snippets the skill would produce into a localhost page and loade
   `smartParameters` aliases, including a `+` in the email. Empty submit showed the router's required-field
   messages. No `ChiliForms:` errors.
 - **Submit step failed on ChiliForms 2.1.0:** a router-link-only router returned `Invalid value for: body (NonEmptyMap: expected a
-  non-empty JSON object at 'fields')`. 2.1.0 submitted every generated form as `ThirdPartyForm`, and Concierge maps the lead through
+  non-empty JSON object at 'fields')`. 2.1.0 submitted every generated form as `ThirdPartyForm`, and Form Scheduling maps the lead through
   that trigger's mapping, so a router with no (covering) third-party mapping mapped nothing. ChiliForms bug, fixed in
   Chili-Piper/frontend#18596 (2.1.1): submit under the first trigger whose mapping covers every field (ThirdPartyForm → modal,
   then RouterLink → full-page), and refuse to render when neither does. The skill now predicts that outcome and states the booking

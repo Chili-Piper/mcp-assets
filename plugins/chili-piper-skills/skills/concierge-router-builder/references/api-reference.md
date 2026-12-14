@@ -145,7 +145,7 @@ crmActions = [{type: "ConvertLead"}
            | {type: "AddToCampaign", campaignId, memberStatus}                 # CEH-11141: sends to a Salesforce campaign
            | {type: "SalesforceUpdateFields", contact: [{object, field, value}], lead: [{field, value}]}
            | {type: "HubspotUpdateFields", contact: [{object, field, value}]}
-           | {type: "SalesforceUpsertRecord", settings} | {type: "HubspotUpsertRecord", settings}   # Concierge only
+           | {type: "SalesforceUpsertRecord", settings} | {type: "HubspotUpsertRecord", settings}   # Form Scheduling only
            | {type: "SalesforceUpdateOwnership", contact: [{object, field}], lead: [{field}]}
            | {type: "HubspotUpdateOwnership", contact: [{object, field}]}
            | {type: "SalesforceCreateEvent", relatedTo?, meetingCancellationBehavior?, guestsBehavior?}

@@ -1,7 +1,7 @@
 ---
-name: Concierge Router Configuration
+name: Form Scheduling Router Configuration
 description: Creates, reads, updates, and deletes Chili Piper Form Scheduling (formerly Concierge) routers — the web-form routing configs that decide which rep a form submission books with. Always-live writes with dry-run diffs and representability checks; the write complement to concierge-debugger/routing-audit.
-version: 0.2.13
+version: 0.2.14
 platform: chatgpt-custom-gpt
 conversation_starters:
   - "List the Form Scheduling routers in the Marketing workspace"

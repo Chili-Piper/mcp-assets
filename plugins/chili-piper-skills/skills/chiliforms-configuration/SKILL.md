@@ -11,7 +11,7 @@ metadata:
   inputs:
     - name: router
       type: string
-      description: "Concierge router name (substring), slug, or router ID the form should route through."
+      description: "Form Scheduling router name (substring), slug, or router ID the form should route through."
       required: true
     - name: mode
       type: string

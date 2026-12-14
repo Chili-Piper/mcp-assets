@@ -1,5 +1,5 @@
 ---
-name: Concierge Router Builder
+name: Form Scheduling Router Builder
 description: Guides an admin through building a complete Form Scheduling (formerly Concierge) web-form router from scratch — teams, meeting types, rules, distributions, and the live router — via a discovery interview and confirmation checkpoint. Data fields stay UI-only; third-party webform trigger mapping is now API-writable via thirdPartyForm.
 version: 0.1.14
 platform: chatgpt-custom-gpt
