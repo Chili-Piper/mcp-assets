@@ -39,7 +39,7 @@ link with `supported: true`.
 
 | Tool | Input | Output |
 |---|---|---|
-| `booking-link-describe` | `bookingLink` | `linkType`, `routerSlug` (router only), `formFields` (`ref`, `label`, `required`) |
+| `booking-link-describe` | `bookingLink` | `linkType`, `routerSlug` (router only), `formFields` (`ref`, `label`, `required`, `type` and `values` when known) |
 | `booking-slots-find` | `bookingLink`, `guestEmail`, `guestTimezone` (IANA), `formValues` (opt, map `ref` → value), `from` (opt, default now), `days` (opt, 1–7, default 7), `meetingTypeId` (opt) | `bookingSessionId`, `outcome`, `durationMinutes`, `redirectUrl`, `startTimes`, `meetingTypeId`, `meetingTypes`, `locations` |
 | `booking-create` | `bookingLink`, `bookingSessionId`, `startTime`; not for a router link: also `guestEmail`, `guestTimezone`, `formValues`; opt: `meetingTypeId`, `location` | `meetingId`, `startTime` |
 | `live-call-request` | `bookingLink`, `bookingSessionId`, `guestPhone` (opt, E.164), `meetingTypeId` (opt) | `state`, `meetingId`, `calendarFallback`, `redirectUrl` |
@@ -130,6 +130,13 @@ invite (`https://<sub>.chilipiper.com/reschedule/<id>` or `/cancel/<id>`). Right
 
 1. `booking-link-describe` with the link. Ask the person for every `required` field you
    do not have. Do not put the email in `formValues`; use `guestEmail`.
+   - A field with `values` (`type` picklist, radio-button or checkbox) accepts only those
+     values, written exactly as listed. Map the person's answer to one of them (they say
+     "Madrid", you send "Spain"). If none fits, or more than one could, ask the person.
+     The company routes on these values: a value not in the list can send the person to
+     the wrong team.
+   - Follow `type` for the format: `email`, `phone`, `number`, `date`, `date-time`,
+     `true-false` (send `true` or `false`). A field without `type` takes free text.
 2. `booking-slots-find` with the email, the field values (keys = `ref`), the person's time
    zone and the window.
    - `calendar-offered` → show 3–5 `startTimes` in the person's time zone. If the tool
