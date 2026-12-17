@@ -61,6 +61,14 @@ Response envelope: `{results: [ChatConversationLog], total, page, pageSize}`. Pa
 - **`role` enum is exactly `Bot` and `Guest`** — rep messages sent after `repJoined` also appear in the transcript; don't invent a `Rep` role.
 - **`sessionId` is an integer** — don't format it as a UUID.
 
+## `chat-transcript` message fields
+
+`messages[]` entries: `{sender, text, timestamp, action, sessionId}`.
+
+- `sender` — `Guest` \| `Bot` \| `Rep`.
+- `action` — set **only** on widget interactions (absent for a plain message). Values: `FormShown`, `FormSubmitted`, `FormError`, `SchedulerShown`, `SlotSelected`, `SlotSelectionCancelled`, `MeetingBooked`, `MeetingSchedulingFailed`, `ReplyButtonsShown`, `ReplyButtonSelected`, `ShortcutsShown`, `ShortcutSelected`, `KnowledgeBaseReference`, `Redirect`, `WaitingForRep`. Use it to show where a guest got stuck (e.g. `FormError`, `MeetingSchedulingFailed`) (edge PR #2964, 2026-12-17).
+- `sessionId` — integer; the same value as `chat-logs` `sessionId`, so a transcript entry can be joined back to its conversation row (present when known).
+
 ## Hard API limits
 
 | Limit | Value |

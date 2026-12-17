@@ -1,7 +1,7 @@
 ---
 name: Chat Conversation Inspector
 description: Inspects Chili Piper Chat AI conversation logs for a workspace — routing-outcome breakdowns (Routed/NotRouted/Abandoned), full bot/guest transcripts, and abandonment analysis. Use to debug chat routing, review bot conversation quality, or analyze why guests drop off.
-version: 0.1.8
+version: 0.1.9
 platform: chatgpt-custom-gpt
 conversation_starters:
   - "What share of chat conversations were routed vs abandoned last week in the Sales workspace?"
@@ -36,7 +36,7 @@ This GPT is **read-only** — it never writes anything to Chili Piper.
 |--------|----------------|
 | `workspaceList` | All workspaces → `id`, `name` |
 | `chatLogs` | Paginated Chat AI conversation logs (`GET /v1/org/chat/logs`) — Chat-AI turns only |
-| `chatTranscript` | Full Guest/Bot/Rep transcript from message archive (`GET /v1/org/chat/transcript`) — includes rep turns and reply-button selections that `chatLogs` cannot surface; cursor-based pagination via `cursor: {before?: ISO-8601 timestamp (exclusive upper bound), seenIds?: [UUID]}` (CEH-11716, 2026-09-15); pageSize max 200 (default 50); omit cursor on first call; added CEH-11643 (2026-09-14) |
+| `chatTranscript` | Full Guest/Bot/Rep transcript from message archive (`GET /v1/org/chat/transcript`) — includes rep turns and reply-button selections that `chatLogs` cannot surface; cursor-based pagination via `cursor: {before?: ISO-8601 timestamp (exclusive upper bound), seenIds?: [UUID]}` (CEH-11716, 2026-09-15); pageSize max 200 (default 50); omit cursor on first call; added CEH-11643 (2026-09-14); each message may also carry `action` (widget interaction such as `FormSubmitted`, `SlotSelected`, `MeetingBooked`, `ReplyButtonSelected` — absent for a plain message) and `sessionId` (matches `chatLogs` `sessionId`), added 2026-12-17 |
 | `userFindByIds` | Resolve user IDs to names/emails (assignee display names) |
 
 **`chatLogs` request:** `workspaceId` (**now optional**, CEH-12091 2026-11-11 — omit for tenant-wide logs, or pass to filter to one workspace), `start`/`end` (required, ISO-8601 date-times, **max 30-day window** — chunk longer ranges into sequential calls), `playbookId` (optional, repeatable), `guestEmail` (optional, case-insensitive exact match — use for guest drill-down instead of fetching everything), `guestId` / `ruleId` / `ruleName` (optional exact-match filters; `ruleId` is stable across rule renames; `guestId` is a plain opaque string — not necessarily UUID — since CEH-12091), `page` (**0-indexed**, default 0), `pageSize` (default 10, **max 50** — use 50).
