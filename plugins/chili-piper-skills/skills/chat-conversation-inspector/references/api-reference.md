@@ -7,7 +7,7 @@ Field names verified against the live public Edge API spec, 2026-07-15 (`GET /ap
 | Tool | What it does |
 |------|-------------|
 | `workspace-list` | All workspaces → items use `id` (not `workspaceId`), `name`, `nrOfUsers`. Input: `{pagination: {page, pageSize}}` |
-| `chat-logs` | Paginated Chat AI conversation logs for one workspace (HTTP: `GET /v1/org/chat/logs`) |
+| `chat-logs` | Paginated Site Concierge (formerly Chat AI) conversation logs for one workspace (HTTP: `GET /v1/org/chat/logs`) |
 
 ## workspace-list
 

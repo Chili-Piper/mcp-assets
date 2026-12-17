@@ -11,7 +11,7 @@ Run a guided Chili Piper setup using the `onboarding-chili-piper` skill.
 > ⚠️ This skill **writes to Chili Piper**: users and team membership, teams, meeting types,
 > rules, distributions, routers and scheduling links. It reads your account and agrees a plan
 > with you first, and nothing is created until you confirm. The build is **not transactional**,
-> and Concierge routers publish **live** on create.
+> and Form Scheduling (formerly Concierge) routers publish **live** on create.
 
 ## Steps
 
@@ -22,5 +22,5 @@ Run a guided Chili Piper setup using the `onboarding-chili-piper` skill.
    Otherwise the skill reads it from the account.
 4. Execute the phases in order, Phase 0 baseline, Phase 1 interview, Phase 2 plan (STOP for
    confirmation), Phase 3 build, Phase 4 handoffs.
-5. Tip: to build a single Concierge router without the full onboarding, use
+5. Tip: to build a single Form Scheduling router without the full onboarding, use
    `/build-concierge-router`.

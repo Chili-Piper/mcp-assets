@@ -1,4 +1,4 @@
-# Concierge Debugger — API Reference
+# Form Scheduling (formerly Concierge) Debugger — API Reference
 
 Full field names, status values, and known gotchas for the Chili Piper MCP tools used by this skill.
 

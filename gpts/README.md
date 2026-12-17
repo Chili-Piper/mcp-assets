@@ -65,7 +65,7 @@ Neither script touches the Claude skills in `../plugins/chili-piper-skills/skill
 | [routing-audit](routing-audit/) | Audits routers for coverage gaps and stale rules |
 | [concierge-debugger](concierge-debugger/) | Traces why a lead didn't book after form submission |
 | [distro-debugger](distro-debugger/) | Debugs why a CRM record was (or wasn't) routed through a distribution |
-| [chat-conversation-inspector](chat-conversation-inspector/) | Inspects Chat AI conversation outcomes, transcripts, and abandonment patterns |
+| [chat-conversation-inspector](chat-conversation-inspector/) | Inspects Site Concierge (formerly Chat AI) conversation outcomes, transcripts, and abandonment patterns |
 | [availability-inspector](availability-inspector/) | Diagnoses why a rep shows no available slots |
 | [org-meeting](org-meeting/) | Org-wide (and single-tenant) meeting volume and health snapshot |
 | [distribution-analysis](distribution-analysis/) | Analyzes a round-robin distribution for rep imbalance |
@@ -74,7 +74,7 @@ Neither script touches the Claude skills in `../plugins/chili-piper-skills/skill
 | [user-copy](user-copy/) | Copies workspace/team memberships to a new rep |
 | [user-offboarding](user-offboarding/) | Safely removes a departing rep with audit trail |
 | [meeting-type-management](meeting-type-management/) | Manages team meeting types and their reminders (writes) |
-| [distro-router-configuration](distro-router-configuration/) | Manages Distro lead-routing routers across their lifecycle (writes) |
+| [distro-router-configuration](distro-router-configuration/) | Manages CRM Routing (formerly Distro) lead-routing routers across their lifecycle (writes) |
 | [handoff-router-configuration](handoff-router-configuration/) | Manages Handoff rep-to-rep routing configurations (writes) |
-| [concierge-router-configuration](concierge-router-configuration/) | Manages Concierge web-form routing configurations (writes) |
+| [concierge-router-configuration](concierge-router-configuration/) | Manages Form Scheduling (formerly Concierge) web-form routing configurations (writes) |
 | [scheduling-link-management](scheduling-link-management/) | Manages scheduling links across all four admin types (writes) |

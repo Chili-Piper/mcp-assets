@@ -52,7 +52,7 @@ aren't published yet.
 |--------------|---------------------|--------------------|-----------|
 | `ProcessedChiliFormTrigger` | `{dataField, label, description?, required, hidden?}` | `ChiliForm` | **generate** (1st choice) |
 | `ProcessedRouterLinkTrigger` | `{dataField, label, required, hidden?, waterfallId?}` | `RouterLink` | **generate** (2nd choice) |
-| `ProcessedThirdPartyFormTrigger` | `{name, dataFieldRef, label?, waterfallId?}` | `ThirdPartyForm` | not generate. The router serves the customer's own form (Concierge snippet). ChiliForms `attach` only on explicit request |
+| `ProcessedThirdPartyFormTrigger` | `{name, dataFieldRef, label?, waterfallId?}` | `ThirdPartyForm` | not generate. The router serves the customer's own form (Form Scheduling (formerly Concierge) snippet). ChiliForms `attach` only on explicit request |
 | `ProcessedInAppButtonTrigger` | `{dataField}` | `InAppButton` | neither (`describe()` only) |
 
 Each trigger also carries `email` (the data field treated as the guest's email). The list
@@ -74,7 +74,7 @@ Rules the skill relies on:
 ## Submit trigger
 
 A generated form is **built** from one trigger (ChiliForm or RouterLink) but **submitted**
-under whichever trigger's mapping lets Concierge turn every field into a data field. That's
+under whichever trigger's mapping lets Form Scheduling turn every field into a data field. That's
 what the booking app routes on (ChiliForms 2.1.1+). The form's field names are data field
 references, and every field left after `overrides.exclude` has to be covered, hidden ones included:
 
@@ -84,11 +84,11 @@ references, and every field left after `overrides.exclude` has to be covered, hi
 | 2 | RouterLink | some `mapping[].dataField` equals the field's reference | **full-page** booking |
 | — | neither covers every field | ChiliForms **refuses to render** (`no ThirdPartyForm or RouterLink trigger covering every field`) | — |
 
-- A **ChiliForm** trigger is never a submit trigger, because Concierge maps nothing through it. A webform-only router therefore can't take a generated form. Hand off: add a Router Link with the same fields (it coexists with the webform).
+- A **ChiliForm** trigger is never a submit trigger, because Form Scheduling maps nothing through it. A webform-only router therefore can't take a generated form. Hand off: add a Router Link with the same fields (it coexists with the webform).
 - A form built **from** a RouterLink is always covered by that same RouterLink, so it at least opens full-page. For a modal, the router also needs a ThirdPartyForm mapping that covers the same data fields, which is only possible on a router without a Chili webform.
 - **ThirdPartyForm disqualifiers:** an entry whose `name` equals a form field but whose `dataFieldRef` is a different field (it would file the value under the wrong data field), or an entry that matches two form fields. Either one rules out ThirdPartyForm entirely, and the form falls back to RouterLink.
 - Excluding a field with `overrides.exclude` removes it from the coverage check. Offer that when a single stray field is all that blocks the modal.
-- `options.trigger` pins the submit trigger. Only `'ThirdPartyForm'` and `'RouterLink'` are honoured: they skip the coverage check with a console warning. Any other value (`'ChiliForm'`, `'InAppButton'`, a typo) still gets the refusal. A pinned trigger that doesn't cover the fields sends an empty `fields` map, which Concierge rejects (`NonEmptyMap … 'fields'`). Only pin one when asked, and verify its coverage first.
+- `options.trigger` pins the submit trigger. Only `'ThirdPartyForm'` and `'RouterLink'` are honoured: they skip the coverage check with a console warning. Any other value (`'ChiliForm'`, `'InAppButton'`, a typo) still gets the refusal. A pinned trigger that doesn't cover the fields sends an empty `fields` map, which Form Scheduling rejects (`NonEmptyMap … 'fields'`). Only pin one when asked, and verify its coverage first.
 
 ## Data fields
 

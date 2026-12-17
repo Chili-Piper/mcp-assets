@@ -3,7 +3,7 @@
 ## Router list
 
 ```
-## Distro routers — <workspace>
+## CRM Routing flows — <workspace>
 
 | Router | Status | Trigger |
 |--------|--------|---------|

@@ -39,19 +39,19 @@ Every skill is built on **[progressive disclosure](docs/methodology.md)** (Anthr
 | [distribution-analysis](plugins/chili-piper-skills/skills/distribution-analysis/) | Analyze a round-robin distribution — meeting counts by rep, imbalance vs. weights, skew, cancellations | ✅ |
 | [availability-inspector](plugins/chili-piper-skills/skills/availability-inspector/) | Diagnose why a rep or team shows no available slots | ✅ |
 | [concierge-debugger](plugins/chili-piper-skills/skills/concierge-debugger/) | Trace why a specific lead didn't book | ✅ |
-| [concierge-router-builder](plugins/chili-piper-skills/skills/concierge-router-builder/) | Build a complete Concierge web-form router through a guided discovery and confirmation workflow | ⚠️ writes |
+| [concierge-router-builder](plugins/chili-piper-skills/skills/concierge-router-builder/) | Build a complete Form Scheduling (formerly Concierge) web-form router through a guided discovery and confirmation workflow | ⚠️ writes |
 | [onboarding-chili-piper](plugins/chili-piper-skills/skills/onboarding-chili-piper/) | Guided self-serve onboarding: reads the account, interviews the customer, agrees a plan, then builds the routing and scheduling baseline across products | ⚠️ writes |
 | [distro-debugger](plugins/chili-piper-skills/skills/distro-debugger/) | Debug why a CRM record was (or wasn't) routed through a distribution — rule stage by rule stage | ✅ |
-| [chat-conversation-inspector](plugins/chili-piper-skills/skills/chat-conversation-inspector/) | Inspect Chat AI conversation logs — routing outcomes, transcripts, abandonment analysis | ✅ |
+| [chat-conversation-inspector](plugins/chili-piper-skills/skills/chat-conversation-inspector/) | Inspect Site Concierge (formerly Chat AI) conversation logs — routing outcomes, transcripts, abandonment analysis | ✅ |
 | [org-meeting](plugins/chili-piper-skills/skills/org-meeting/) | Org-wide meeting volume and health snapshot | ✅ |
 | [user-details](plugins/chili-piper-skills/skills/user-details/) | Full profile for any Chili Piper user | ✅ |
 | [user-meetings](plugins/chili-piper-skills/skills/user-meetings/) | Rep-level meeting volume and health metrics | ✅ |
 | [user-copy](plugins/chili-piper-skills/skills/user-copy/) | Copy a user's workspace/team memberships to another user | ⚠️ writes |
 | [user-offboarding](plugins/chili-piper-skills/skills/user-offboarding/) | Safely remove a departing rep, with an audit trail | ⚠️ writes |
 | [meeting-type-management](plugins/chili-piper-skills/skills/meeting-type-management/) | Manage team meeting types and their reminders — durations, invite text, booking limits | ⚠️ writes |
-| [distro-router-configuration](plugins/chili-piper-skills/skills/distro-router-configuration/) | Manage Distro lead-routing routers — create, update, activate/deactivate, delete | ⚠️ writes |
+| [distro-router-configuration](plugins/chili-piper-skills/skills/distro-router-configuration/) | Manage CRM Routing (formerly Distro) lead-routing routers — create, update, activate/deactivate, delete | ⚠️ writes |
 | [handoff-router-configuration](plugins/chili-piper-skills/skills/handoff-router-configuration/) | Manage Handoff routers — rep-to-rep handoff routing rules and meeting types | ⚠️ writes |
-| [concierge-router-configuration](plugins/chili-piper-skills/skills/concierge-router-configuration/) | Manage Concierge routers — web-form routing rules, forms, and branding | ⚠️ writes |
+| [concierge-router-configuration](plugins/chili-piper-skills/skills/concierge-router-configuration/) | Manage Form Scheduling routers — web-form routing rules, forms, and branding | ⚠️ writes |
 | [scheduling-link-management](plugins/chili-piper-skills/skills/scheduling-link-management/) | Manage scheduling links — round-robin, admin one-on-one, group, ownership | ⚠️ writes |
 | [chiliforms-configuration](plugins/chili-piper-skills/skills/chiliforms-configuration/) | Generate a ChiliForms embed (a Chili Piper–built web form) for a customer without a form of their own, as a ready-to-paste snippet | ✅ |
 | [chili-piper-guest](plugins/chili-piper-skills/skills/chili-piper-guest/) | For a **guest's** AI agent: everything a guest can do with a Chili Piper customer — book a meeting from any router, personal or team link (with meeting type and location choice), ask the company a question, view, reschedule, cancel or add to a calendar a booked meeting — via the public guest MCP or plain HTTPS; no account | ⚠️ books/changes one meeting |

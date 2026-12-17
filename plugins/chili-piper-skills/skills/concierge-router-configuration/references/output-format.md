@@ -3,7 +3,7 @@
 ## Router list
 
 ```
-## Concierge routers — <workspace>
+## Form Scheduling flows — <workspace>
 
 | Router | Slug | Rows | Catch-all |
 |--------|------|-----:|-----------|
@@ -11,7 +11,7 @@
 | Pricing Contact | pricing-contact | 2 | Redirect → /thanks |
 ```
 
-(No status column — Concierge routers are always live.)
+(No status column — Form Scheduling (formerly Concierge) routers are always live.)
 
 ## Dry-run plan (Checkpoint)
 
@@ -34,7 +34,7 @@ Write mode: full replace (routing.representable = true, known = true)
 ### Write calls that would run
 1. concierge-router-update rtr_2c8a… (full routing object — 4 rows + catch-all)
 
-⚠️ Concierge routers are always-live — apply publishes immediately. Apply?
+⚠️ Form Scheduling flows are always-live — apply publishes immediately. Apply?
 ```
 
 Delete plans lead with the dying URL:
