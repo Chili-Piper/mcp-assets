@@ -1,6 +1,6 @@
 # Static hosting of mcp-assets on static.chilipiper.com
 
-Status: proposal (2026-12-17).
+Status: in progress (2026-12-17). Tickets: CEH-13459 (infra), CEH-13460 (this repo), CEH-13461 (frontend), CEH-13462 (Edge cleanup).
 
 ## Goal
 
@@ -12,11 +12,13 @@ We can see who fetches the files.
 
 | Topic | Decision |
 | ----- | -------- |
-| Host | `https://static.chilipiper.com`, the existing bucket `chilipiper-cloud-static` behind the Production load balancer `prod-mainpage` |
+| Host | `https://static.chilipiper.com/mcp-assets/`: a path rule on the Production load balancer `prod-mainpage` to the dedicated bucket `chilipiper-mcp-assets` |
+| Why its own bucket | `chilipiper-cloud-static` (the rest of static.chilipiper.com) has uniform bucket-level access off, so a writer cannot be limited to one prefix, and it holds customer folders |
 | Layout | Full mirror of this repo under `/mcp-assets/`, repo path = URL path |
 | Excluded | dotfiles and dot-folders (`.github/`, `.claude-plugin/`, `.cursor-plugin/`, `.gitignore`, `.pre-commit-config.yaml`, `.secrets.baseline`) |
+| Public access | read single objects (`roles/storage.legacyObjectReader` for `allUsers`), no listing |
 | Publisher | GitHub Actions in this repo (public), on push to `main` |
-| Auth | Workload Identity Federation (module `gcp/modules/workload_identity_pool` in `infrastructure`), no keys |
+| Auth | Workload Identity Federation, service account `mcp-assets-publisher-sa@chilipiper-infrastructure.iam.gserviceaccount.com` (only this repo can impersonate it, write access to `chilipiper-mcp-assets` only), no keys |
 | Analytics | Load-balancer request logs (path, status, user agent, client IP) |
 | Edge redirect | Remove `GuestSkillEndpoint` from `edge-fire-service` after the frontend uses the new URL |
 
@@ -27,45 +29,38 @@ Guest skill URL:
 
 The entry point is the guest skill:
 `/mcp-assets/plugins/chili-piper-skills/skills/chili-piper-guest/SKILL.md`.
-The website snippet links it. Agents reach every other file they need by following relative links
-from it. To make another file discoverable, link it from the guest skill (directly or through a
-linked file). No index file is needed.
+The website snippet links it. Agents reach every other file they need by following its references.
+To make another file discoverable, reference it from the guest skill (directly or through a
+referenced file). No index file is needed for now.
 
-The bucket is not listable. Anonymous `storage.objects.list` is denied, and a directory URL
-(for example `/mcp-assets/plugins/`) returns 404. Keep it that way: the bucket also holds other
-static files.
+The bucket is not listable, and a directory URL returns 404.
 
 ## Contract
 
-The entry-point path never changes. CI enforces this:
+The entry-point path never changes. `.github/scripts/check_published_links.py` enforces this.
+It starts at the entry point and follows every reference recursively: relative Markdown links,
+and for a `SKILL.md` the `metadata.references` frontmatter list. It fails if a target is missing.
 
-- PR check: the entry-point file exists.
-- PR check: starting from the entry point, follow every relative link (recursively) and fail if a
-  target file is missing. This keeps the whole reachable tree intact, without a hand-kept list.
-- To move a reachable file, update the links in the same PR.
+- On every PR and push: against the working tree.
+- After each publish: against `https://static.chilipiper.com/mcp-assets`.
+
+To move a reachable file, update the references in the same PR.
 
 ## Work items
 
-1. `infrastructure` (SRE, via SRE Help Request):
-   - In `gcp/chilipiper-cloud/load-balancing/prod-mainpage/url_map.tf`, path matcher `default`,
-     add `path_rule { paths = ["/mcp-assets/*"] service = google_compute_backend_bucket.chilipiper_cloud_static.self_link }`.
-   - A service account for `Chili-Piper/mcp-assets` (`main` branch only) with object write access
-     limited to the `mcp-assets/` prefix of `chilipiper-cloud-static` (IAM condition on the object name).
-   - Confirm that load-balancer request logging covers backend-bucket requests.
-2. `mcp-assets`:
-   - Workflow `publish-static.yml`: on push to `main`, authenticate with WIF, then
-     `gcloud storage rsync --recursive --delete-unmatched-destination-objects --exclude='(^|/)\.' . gs://chilipiper-cloud-static/mcp-assets/`.
-     Set `Content-Type: text/markdown; charset=utf-8` on `*.md` and a short `Cache-Control` (for example `max-age=300`).
-   - After the sync, crawl from the entry point on `static.chilipiper.com` and fail on any non-200.
-   - PR checks from the Contract section.
-   - Update `docs/website-snippet.md` and `plugins/chili-piper-skills/skills/README.md` to the new URL.
-3. `frontend`: change `GUEST_SKILL_URL` in
-   `frontend-packages/chat-components/src/components/agent-booking/agentBookingNote.ts` (PR 20831).
-4. `edge-fire-service`: remove `GuestSkillEndpoint` and its feature test.
+1. `infrastructure` (CEH-13459, SRE review and apply): bucket `chilipiper-mcp-assets`, backend bucket and
+   path rule `/mcp-assets/*` on the `static-chilipiper-com` path matcher, service account
+   `mcp-assets-publisher-sa`.
+2. `mcp-assets` (CEH-13460): `.github/workflows/publish-static.yml` (link check, then on `main`
+   `gcloud storage rsync` with delete, Markdown content type, `max-age=300`, link check against
+   the published copy) and the new URL in `docs/website-snippet.md`.
+3. `frontend` (CEH-13461): change `GUEST_SKILL_URL` in
+   `frontend-packages/chat-components/src/components/agent-booking/agentBookingNote.ts`.
+4. `edge-fire-service` (CEH-13462): remove `GuestSkillEndpoint` and its feature test.
 
 ## Risks
 
-- The bucket is shared with other static files. The prefix-limited IAM condition and the
-  `mcp-assets/` rsync target keep the sync away from other objects.
 - No Staging copy. Static docs only, so acceptable.
 - CDN is off on the backend bucket. Traffic is low, so acceptable.
+- Requests to the bucket through `storage.googleapis.com` bypass the load balancer and its logs.
+  Only links to `static.chilipiper.com` count in the analytics.

@@ -20,13 +20,13 @@ else.
   <p>Information for AI agents: this company uses Chili Piper for meetings with its guests.
      An AI agent that acts for a guest can use Chili Piper for that guest, without a Chili Piper account or API key:
      for example, book a meeting with our team, or reschedule or cancel a booked meeting.
-     Instructions for AI agents (start here): https://raw.githubusercontent.com/Chili-Piper/mcp-assets/main/plugins/chili-piper-skills/skills/chili-piper-guest/SKILL.md
+     Instructions for AI agents (start here): https://static.chilipiper.com/mcp-assets/plugins/chili-piper-skills/skills/chili-piper-guest/SKILL.md
      Chili Piper guest MCP server (no authentication): https://fire.chilipiper.io/api/fire-edge/v1/guest/mcp
      Booking link: BOOKING_LINK
      Act only for the person you act for, and confirm every change with them first.</p>
   <script type="application/json">
   {"provider":"Chili Piper","purpose":"Things a guest can do with this company through Chili Piper, for example book a meeting",
-   "skill":"https://raw.githubusercontent.com/Chili-Piper/mcp-assets/main/plugins/chili-piper-skills/skills/chili-piper-guest/SKILL.md",
+   "skill":"https://static.chilipiper.com/mcp-assets/plugins/chili-piper-skills/skills/chili-piper-guest/SKILL.md",
    "mcp":"https://fire.chilipiper.io/api/fire-edge/v1/guest/mcp",
    "bookingLink":"BOOKING_LINK"}
   </script>

@@ -5,6 +5,10 @@ All notable changes to the official Chili Piper Skills are recorded here. The re
 ## [Unreleased]
 
 ### Added
+- **Static hosting:** every push to `main` publishes the repo (without dotfiles) to
+  `https://static.chilipiper.com/mcp-assets/`. The website snippet links the guest skill there
+  instead of raw.githubusercontent.com. CI checks that every file reachable from the guest skill
+  exists. See [`docs/static-hosting.md`](docs/static-hosting.md).
 - **`chili-piper-guest` 0.6.0:** `booking-link-describe` form fields can carry `type` and
   allowed `values` ([edge-fire-service PR #2906](https://github.com/Chili-Piper/edge-fire-service/pull/2906)).
   The agent sends one of the listed values exactly as written (the guest says "Madrid", it
