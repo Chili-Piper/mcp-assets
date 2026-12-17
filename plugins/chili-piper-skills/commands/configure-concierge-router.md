@@ -1,14 +1,14 @@
 ---
-description: Manages Concierge routers (web-form routing) — list, inspect, create, update, delete — with a dry-run plan and confirmation before any write.
+description: Manages Form Scheduling (formerly Concierge) routers (web-form routing) — list, inspect, create, update, delete — with a dry-run plan and confirmation before any write.
 argument-hint: "<workspace> <list|get|create|update|delete> [router] [--apply]"
 allowed-tools: [Read]
 ---
 
 # /configure-concierge-router
 
-Manage Concierge router configuration using the `concierge-router-configuration` skill.
+Manage Form Scheduling router configuration using the `concierge-router-configuration` skill.
 
-> ⚠️ This skill **writes to Chili Piper**, and Concierge routers are **always-live** — create/update publish to the live public form immediately. It always produces a dry-run plan first; nothing is changed until you confirm. Deleting a router kills its form URL instantly.
+> ⚠️ This skill **writes to Chili Piper**, and Form Scheduling routers are **always-live** — create/update publish to the live public form immediately. It always produces a dry-run plan first; nothing is changed until you confirm. Deleting a router kills its form URL instantly.
 
 ## Steps
 

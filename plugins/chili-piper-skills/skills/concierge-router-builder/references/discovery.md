@@ -1,4 +1,4 @@
-# Discovery — Concierge Router Builder
+# Discovery — Form Scheduling (formerly Concierge) Router Builder
 
 The conversational script for Phases 0–1. Be helpful and offer best-practice defaults.
 Ask in small groups; wait for answers before moving on. Presets (size thresholds, region
@@ -8,7 +8,7 @@ country lists, field/data-source maps) live in `segment-presets.md`.
 
 ### 0A. Familiarity check
 
-> "Before we start — how familiar are you with the building blocks of a Concierge router:
+> "Before we start — how familiar are you with the building blocks of a Form Scheduling router:
 > **rules, teams, distributions, and meeting types**?"
 
 If they're comfortable, skip the primer. Otherwise offer it:

@@ -59,10 +59,10 @@ Routers built in the app can additionally carry read-only variants this API cann
 
 - `{type: "OwnerAssign"}` — assign to the CRM record/contact owner.
 - `{type: "ContactOptions", liveCall?, bookMeeting?, meeting?, callSuccess?, callMissed?}`
-  — a Concierge Live call flow (options page: talk now or pick a time). Since CEH-11599
+  — an Instant Calls from Forms (formerly Concierge Live) call flow (options page: talk now or pick a time). Since CEH-11599
   each of `meeting` / `callSuccess` / `callMissed` is an ordered CRM-action chain (same
   union incl. `Other`). `null` = branch absent, `[]` = present with no actions.
-- `{type: "CallRep", liveCall?}` — a Concierge Live call flow with a live call only.
+- `{type: "CallRep", liveCall?}` — an Instant Calls from Forms call flow with a live call only.
 - Since CEH-12809, call flows whose `liveCall` is set are writable. A call flow whose
   `liveCall` / `bookMeeting` is null uses settings the API cannot express — report it,
   and do not plan writes against it.

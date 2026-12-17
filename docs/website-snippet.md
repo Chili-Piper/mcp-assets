@@ -8,7 +8,7 @@ People do not see the snippet. Search engines and AI agents read it as page text
 
 ## The snippet
 
-Replace `BOOKING_LINK` (two places) with your Chili Piper booking link: a Concierge router link
+Replace `BOOKING_LINK` (two places) with your Chili Piper booking link: a Form Scheduling (formerly Concierge) router link
 (`https://<subdomain>.chilipiper.io/concierge-router/link/<slug>` or `/router/<slug>`) or a
 scheduling link (for example `https://<subdomain>.chilipiper.io/me/<user>/<slug>`). Change nothing
 else.

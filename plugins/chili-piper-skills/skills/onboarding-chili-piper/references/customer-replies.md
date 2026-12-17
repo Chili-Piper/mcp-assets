@@ -14,4 +14,4 @@ The reader is often not an Admin and often new to Chili Piper. **Do the full ver
 
 For example, asked whether lead conversion can be part of the build, the reply is:
 
-> Yes. It runs in Distro when a Lead is routed, so I'll add it to that router. Which Lead Status should a converted Lead get?
+> Yes. It runs in CRM Routing (formerly Distro) when a Lead is routed, so I'll add it to that router. Which Lead Status should a converted Lead get?
