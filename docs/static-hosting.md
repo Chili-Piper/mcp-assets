@@ -23,6 +23,16 @@ We can see who fetches the files.
 Guest skill URL:
 `https://static.chilipiper.com/mcp-assets/plugins/chili-piper-skills/skills/chili-piper-guest/SKILL.md`
 
+## Listing
+
+The bucket is not listable. Anonymous `storage.objects.list` is denied, and a directory URL
+(for example `/mcp-assets/plugins/`) returns 404. Keep it that way: the bucket also holds other
+static files.
+
+Agents do not need listing. They start from a known URL (the snippet links `SKILL.md`) and follow
+the relative links in it. If we want discovery later, the publish workflow generates an index file
+(for example `/mcp-assets/index.md`) from the tree.
+
 ## Contract
 
 Some published paths are a public contract (customer snippets link to them).
