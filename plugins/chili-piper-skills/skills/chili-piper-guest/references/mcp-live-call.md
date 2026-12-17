@@ -7,7 +7,8 @@ rep. Only the guest MCP server (`mcp-reference.md`) can start it. Same endpoint,
 
 With outcome `live-call-offered`, `booking-slots-find` returns `liveCall`:
 
-- `calendarAlsoOffered`: the guest can also book one of `startTimes` instead.
+- `calendarAlsoOffered`: the guest can also book a meeting instead. Call `booking-slots-find`
+  again with this `bookingSessionId` to get the `startTimes`.
 - `guestPhoneNeeded`: the form has no valid phone number; send `guestPhone` to
   `live-call-request`.
 - `callTopics` (`meetingTypeId`, `name`): empty unless the guest must choose a topic. Then
@@ -21,7 +22,7 @@ With outcome `live-call-offered`, `booking-slots-find` returns `liveCall`:
 | `calling` | Chili Piper is calling the guest or looking for a rep |
 | `connected` | The guest talks to a rep. `meetingId` is set when the call is logged as a meeting |
 | `completed` | The call ended normally |
-| `missed` | No rep or the guest did not answer. `calendarFallback: true` → call `booking-slots-find` again to offer times; else give the person `redirectUrl` if set |
+| `missed` | No rep or the guest did not answer. `calendarFallback: true` → call `booking-slots-find` again with this `bookingSessionId` to offer times; else give the person `redirectUrl` if set |
 | `expired` | The session timed out. Run `booking-slots-find` again |
 
 Treat a `state` not in this table as "no call".
@@ -38,7 +39,8 @@ Treat a `state` not in this table as "no call".
    second request while a call runs returns the running call.
 4. Tell the person to answer the phone. `live-call-status` every few seconds until
    `connected`, `completed`, `missed` or `expired`.
-5. `missed` with `calendarFallback: true` → `booking-slots-find` again and continue with
+5. `missed` with `calendarFallback: true` → `booking-slots-find` again with the same
+   `bookingSessionId` and continue with
    `mcp-reference.md` § Flow — book step 2. `missed` without it → give `redirectUrl` or the booking link.
    `expired` → `booking-slots-find` again.
 

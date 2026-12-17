@@ -5,6 +5,15 @@ All notable changes to the official Chili Piper Skills are recorded here. The re
 ## [Unreleased]
 
 ### Added
+- **`chili-piper-guest` 0.6.1:** `booking-slots-find` takes an optional `bookingSessionId`
+  (router links only) to get meeting times in a live-call session, or after a missed call with
+  `calendarFallback: true`, without routing again
+  ([edge-fire-service PR #2866](https://github.com/Chili-Piper/edge-fire-service/pull/2866)).
+  It also searches later windows (up to 56 days) when the first window has no open times
+  ([edge-fire-service PR #3123](https://github.com/Chili-Piper/edge-fire-service/pull/3123)).
+- **`chat-conversation-inspector` 0.1.10:** `chat-transcript` messages carry `action` (widget
+  interaction, e.g. `FormSubmitted`, `MeetingBooked`) and `sessionId`
+  ([edge-fire-service PR #2964](https://github.com/Chili-Piper/edge-fire-service/pull/2964)).
 - **Static hosting:** every push to `main` publishes the repo (without dotfiles) to
   `https://static.chilipiper.com/mcp-assets/`. The website snippet links the guest skill there
   instead of raw.githubusercontent.com. CI checks that every file reachable from the guest skill
