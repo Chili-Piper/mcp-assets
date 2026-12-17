@@ -48,7 +48,7 @@ jobs:
 
       - uses: google-github-actions/auth@v3
         with:
-          workload_identity_provider: projects/13958556126/locations/global/workloadIdentityPools/github/providers/github
+          workload_identity_provider: projects/13958556126/locations/global/workloadIdentityPools/github/providers/github  # pragma: allowlist secret
           service_account: mcp-assets-publisher-sa@chilipiper-infrastructure.iam.gserviceaccount.com
 
       - uses: google-github-actions/setup-gcloud@v3
