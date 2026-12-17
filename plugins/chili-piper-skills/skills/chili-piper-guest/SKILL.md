@@ -2,7 +2,7 @@
 name: chili-piper-guest
 description: For an AI agent acting for a guest of a company that uses Chili Piper — book a meeting, get a phone call from a rep now, ask the company a question, or view, reschedule, cancel or add to a calendar a booked meeting. Uses the public Chili Piper guest MCP or plain HTTPS; no account or API key.
 metadata:
-  version: 0.6.0
+  version: 0.6.1
   references:
     - mcp-reference
     - mcp-live-call
@@ -116,7 +116,11 @@ If a required input is missing, ask for it in one sentence.
 3. **Collect the form fields** the link asks for. Ask only for required fields you do not
    have. Never invent values. When a field lists its allowed `values`, send one of them
    exactly as written: map the person's answer to it (they say "Madrid", you send "Spain").
-4. **Find open times** (up to 7 days per call). Show 3–5 options in the person's time zone,
+4. **Find open times** (up to 7 days per call). If that window has no open times, the tool
+   keeps searching later windows (up to 56 days from the start) and returns the first open
+   times it finds, so check their dates. If nothing is open in the whole span, the error
+   names the span searched — call again with a `from` after its end. Show 3–5 options in the
+   person's time zone,
    or pick the slot that matches `preferred_times`. Path A: if the link offers more than
    one meeting type or location, tell the person and let them choose. If the company
    offers a live call instead of (or next to) a calendar, follow § Live call.
@@ -142,8 +146,10 @@ outcome `live-call-offered`).
    and for the phone number.
 4. Start the call, then check its state every few seconds until it is connected,
    completed or missed. Tell the person to answer the phone.
-5. Missed call: if the company then offers meeting times, offer to book one; else give the
-   person the company's page or link.
+5. Missed call: if the company then offers meeting times, offer to book one (call
+   `booking-slots-find` again **with the session's `bookingSessionId`**); else give the
+   person the company's page or link. The same applies if the guest picks meeting times
+   instead of the call.
 
 → `references/mcp-live-call.md`.
 
