@@ -30,8 +30,11 @@ The bucket is not listable. Anonymous `storage.objects.list` is denied, and a di
 static files.
 
 Agents do not need listing. They start from a known URL (the snippet links `SKILL.md`) and follow
-the relative links in it. If we want discovery later, the publish workflow generates an index file
-(for example `/mcp-assets/index.md`) from the tree.
+the relative links in it.
+
+An index file alone does not give discovery: an agent finds it only through a link from a place it
+already reads (the snippet, a `SKILL.md`, the Edge MCP server instructions, or `/llms.txt` at the
+domain root). Add an index only together with such a link, and only for a real consumer.
 
 ## Contract
 
