@@ -48,6 +48,27 @@ skill.** Start a new skill by copying [`docs/SKILL.template.md`](docs/SKILL.temp
   is the source of truth.** When you add, remove, or change the behavior of a skill that
   has a matching prompt, open a companion PR to keep `McpPrompts.scala` in sync.
 
+## Stable public entry point
+
+On every push to `main`, this repo is published to `https://static.chilipiper.com/mcp-assets/`
+(see [`docs/static-hosting.md`](docs/static-hosting.md)). The entry point is the guest skill:
+
+https://static.chilipiper.com/mcp-assets/plugins/chili-piper-skills/skills/chili-piper-guest/SKILL.md
+
+Customer website snippets link this URL. The snippets are copied into customer HTML, so we
+cannot update them. **This URL must stay stable in all circumstances.**
+
+- Do not move or rename `plugins/chili-piper-skills/skills/chili-piper-guest/SKILL.md`
+  if you can avoid it.
+- The publish workflow deletes every object in the bucket that is not in the repo. So if
+  the file moves, the old URL returns 404 after the next publish.
+- If the file must move, the same change must keep the old URL working. Two options:
+  - keep a copy of the file at the old path (and exclude it from the delete step), or
+  - serve a redirect from the old path to the new path (for example, a load-balancer
+    rule in the `infrastructure` repo, which needs the SRE team).
+- `.github/scripts/check_published_links.py` fails CI when the entry point or any file
+  that it references is missing. Do not change its `ENTRY` path to make a move pass.
+
 ## Before you commit
 
 ```bash
