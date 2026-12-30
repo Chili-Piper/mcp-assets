@@ -29,11 +29,11 @@ All times are ISO-8601 instants in UTC. Send `startTime` values back exactly as 
 
 | Tool | Input | Output |
 |---|---|---|
-| `website-booking-link-find` | `websiteUrl` (the company's public `https` page) | `found`, `bookingLinks` (`bookingLink`, `supported`, `note`), `skillUrl`, `message` |
+| `website-booking-link-find` | `websiteUrl` (the company's public `https` page) | `found`, `source` (`company-lookup` when the page had no supported link and its domain was looked up instead), `bookingLinks` (`bookingLink`, `supported`, `note`, `purpose`), `skillUrl`, `message` |
+| `company-booking-find` | `domain` (for example `acme.com`) | `found`, `entryPoints` (`bookingLink`, `purpose`, `formPages`), `message` |
 
-Use it only when you know the company's website but not its booking link. `found: false`
-is a normal answer: ask the person for the company's Chili Piper booking link. Use only a
-link with `supported: true`.
+`website-booking-link-find`: you know the website. `company-booking-find`: only the domain; pick
+the entry point whose `purpose` fits. `found: false` is normal: ask the person for the link. Use only `supported: true`.
 
 ### Book
 
@@ -196,5 +196,5 @@ invite (`https://<sub>.chilipiper.com/reschedule/<id>` or `/cancel/<id>`). Right
 Tool errors come back as a result with `isError: true` and a short message that says what
 to do (for example which form fields are missing, or that the time is no longer free). Fix
 the input and call again. If the guest already has a meeting from this link, do not book
-again. If the message says the service failed, retry once, then use Path B or give the
-person the link.
+again. If the message says the router is closed to AI agents or takes bookings only through
+its website form, or the service failed (retry once), use Path B or give the person the link.

@@ -2,7 +2,7 @@
 name: chili-piper-guest
 description: For an AI agent acting for a guest of a company that uses Chili Piper — book a meeting, get a phone call from a rep now, ask the company a question, or view, reschedule, cancel or add to a calendar a booked meeting. Uses the public Chili Piper guest MCP or plain HTTPS; no account or API key.
 metadata:
-  version: 0.6.1
+  version: 0.6.2
   references:
     - mcp-reference
     - mcp-live-call
@@ -102,7 +102,9 @@ If a required input is missing, ask for it in one sentence.
 ## Book a meeting
 
 1. **Get the booking link.** If you have only the company's website, Path A
-   `website-booking-link-find` reads it from the page. Else ask the person for it.
+   `website-booking-link-find` reads it from the page; with only the company's domain,
+   `company-booking-find` lists the booking links the company opened to AI agents. Else ask
+   the person for it.
 2. **Identify the link type.**
    - `/concierge-router/link/<slug>` or `/router/<slug>` → router link. The company
      routes the guest to the right rep first. Path A or B.
