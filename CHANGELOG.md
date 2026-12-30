@@ -16,6 +16,10 @@ All notable changes to the official Chili Piper Skills are recorded here. The re
   `concierge-router-configuration` 0.2.14, `distro-debugger` 0.3.6,
   `distro-router-configuration` 0.2.5, `handoff-router-configuration` 0.1.15,
   `onboarding-chili-piper` 0.15.3, `routing-audit` 0.2.12.
+- **Super Admin-only MCP tools (edge-fire-service #3788, #3789):** `workspace-add-users` /
+  `workspace-remove-users` and `chat-logs` / `chat-transcript` are now Super Admin sessions only over
+  MCP (HTTP/API-key access unchanged). Documented in `user-offboarding` 0.1.12, `user-copy` 0.1.8 and
+  `chat-conversation-inspector` 0.1.11 (and their GPTs).
 
 ### Added
 - **`chili-piper-guest` 0.6.1:** `booking-slots-find` takes an optional `bookingSessionId`

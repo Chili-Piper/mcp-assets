@@ -17,7 +17,7 @@ the Chili Piper MCP tools this skill uses.
 | `meeting-export-v2-put` | CSV of meetings — server-side filters (confirmed live as of DISTRO-4472): `hostIds`, `assigneeIds`, `bookerIds`, `meetingTypeIds`, `status`. Returns `{filename, data: "<CSV>"}`. Use `status: ["Active"]` to fetch only upcoming meetings at risk. |
 | `workspace-list` | All workspaces → items `{id, name, nrOfUsers}` — the identifier is `id` (NOT `workspaceId`) |
 | `workspace-list-users` | Users in a workspace |
-| `workspace-remove-users` | Remove a user from a workspace |
+| `workspace-remove-users` | Remove a user from a workspace — MCP: Super Admin sessions only (a Workspace Admin session cannot call it; hand that step to a Super Admin) |
 | `team-list-put` | Teams filtered by `member: [userId]` (server-side, confirmed live as of DISTRO-4472) → only teams this user belongs to; also accepts optional `name: string` filter |
 | `team-remove-users` | Remove a user from a team |
 | `team-create` | Create a new team in a workspace → `{id, workspaceId, name, members, metadata}` — accepts `workspaceId` (req), `name` (req), `members` (opt, initial user IDs) |
