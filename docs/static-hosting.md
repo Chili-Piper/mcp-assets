@@ -15,6 +15,7 @@ We can see who fetches the files.
 | Host | `https://static.chilipiper.com/mcp-assets/`: a path rule on the Production load balancer `prod-mainpage` to the dedicated bucket `chilipiper-mcp-assets` |
 | Why its own bucket | `chilipiper-cloud-static` (the rest of static.chilipiper.com) has uniform bucket-level access off, so a writer cannot be limited to one prefix, and it holds customer folders |
 | Layout | Full mirror of this repo under `/mcp-assets/`, repo path = URL path |
+| Source | A `git archive` export of the commit, not the job workspace, because steps write files there (`google-github-actions/auth` writes `gha-creds-*.json`) |
 | Excluded | dotfiles and dot-folders (`.github/`, `.claude-plugin/`, `.cursor-plugin/`, `.gitignore`, `.pre-commit-config.yaml`, `.secrets.baseline`) |
 | Public access | read single objects (`roles/storage.legacyObjectReader` for `allUsers`), no listing |
 | Publisher | GitHub Actions in this repo (public), on push to `main` |

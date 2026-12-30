@@ -46,6 +46,16 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Export the committed files
+        # Publish the files of the commit, never the workspace. Steps write files into the
+        # workspace: google-github-actions/auth puts its credentials file (gha-creds-*.json) there.
+        # The test stops an empty export, because the sync deletes what the export does not have.
+        run: |
+          mkdir "$RUNNER_TEMP/site"
+          git archive --output="$RUNNER_TEMP/site.tar" HEAD
+          tar -xf "$RUNNER_TEMP/site.tar" -C "$RUNNER_TEMP/site"
+          test -f "$RUNNER_TEMP/site/plugins/chili-piper-skills/skills/chili-piper-guest/SKILL.md"
+
       - uses: google-github-actions/auth@v3
         with:
           workload_identity_provider: projects/13958556126/locations/global/workloadIdentityPools/github/providers/github  # pragma: allowlist secret
@@ -56,7 +66,7 @@ jobs:
       - name: Sync to the bucket
         # The exclude regex skips every dotfile and dot-folder (.git, .github, .claude-plugin, ...).
         run: |
-          gcloud storage rsync . "$BUCKET_URL" \
+          gcloud storage rsync "$RUNNER_TEMP/site" "$BUCKET_URL" \
             --recursive \
             --delete-unmatched-destination-objects \
             --exclude='(^|/)\.' \
