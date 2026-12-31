@@ -17,7 +17,7 @@ tools this skill uses. This is the canonical field-name truth for the skill.
 | `workspace-list` | All workspaces → items `{id, name, nrOfUsers}` — the identifier is `id` (NOT `workspaceId`) |
 | `workspace-list-users` | Users in a specific workspace → `userId`, `email` |
 | `team-list-put` | Teams filtered by `member: [userId]` (server-side, confirmed live as of DISTRO-4472) and optionally `name: string` → `{results: [{id, name, workspaceId, members, metadata}], total}` — the team identifier is `id` (NOT `teamId`) |
-| `workspace-add-users` | Add a user to a workspace |
+| `workspace-add-users` | Add a user to a workspace — MCP: Super Admin sessions only (a Workspace Admin session cannot call it; hand that step to a Super Admin) |
 | `team-add-users` | Add a user to a team |
 | `team-create` | Create a new team in a workspace → `{id, workspaceId, name, members, metadata}` — accepts `workspaceId` (req), `name` (req), `members` (opt, initial user IDs) |
 | `user-update-licenses` | Bulk-set product licenses for one or more users (only used when `copy_licenses=true`). Takes `update: {<userId>: {distro, chiliCalOrg, concierge, conciergeLive, chat, handoff, tier?}}`. ⚠ downgrades take effect immediately; the call fails if the org lacks enough seats |

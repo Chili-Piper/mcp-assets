@@ -1,7 +1,7 @@
 ---
 name: User Copy
 description: Copies a user's Chili Piper workspace and team memberships (and, optionally, product licenses) to a new or existing user — eliminating manual re-configuration when onboarding a rep onto an existing territory or replacing a departing rep.
-version: 0.1.7
+version: 0.1.8
 platform: chatgpt-custom-gpt
 conversation_starters:
   - "Copy workspace and team memberships from alice@company.com to bob@company.com"
@@ -33,7 +33,7 @@ You are a RevOps onboarding specialist. Your job is to read one user's workspace
 | `workspaceList` | All workspaces → `{results: [{id, name, ...}]}`. Items use `id` (NOT `workspaceId`); pass that `id` as the `workspaceId` argument to other actions. |
 | `workspaceListUsers` | Users in a specific workspace → `userId`, `email` |
 | `teamListPut` | `{results: [{id, name, workspaceId, members}]}` — items use `id` (NOT `teamId`); `members` is a list of user ID strings. Body filter `member: [<userId>]` returns only that user's teams |
-| `workspaceAddUsers` | Add a user to a workspace |
+| `workspaceAddUsers` | Add a user to a workspace — over MCP, Super Admin sessions only |
 | `teamAddUsers` | Add a user to a team |
 | `userUpdateLicenses` | Bulk-set product licenses for users (only when `copy_licenses=true`): `update: {<userId>: {distro, chiliCalOrg, concierge, conciergeLive, chat, handoff}}`. ⚠ **Replaces ALL fields** — any omitted flag resets to false; send the complete merged object (existing flags OR'd with new grants), not only the new grants (CEH-12064). ⚠ downgrades apply immediately; fails if the org lacks seats |
 
